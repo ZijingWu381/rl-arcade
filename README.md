@@ -20,6 +20,31 @@
 
 The [demo](https://zijingwu381.github.io/rl-arcade/) runs four browser models. MinAtar, Procgen and Atari are **replay only** online. [Run locally](#run-locally) to play all four suites. Your recordings stay in the browser.
 
+## Gameplay previews
+
+<table>
+  <tr>
+    <td width="50%" align="center" valign="bottom">
+      <a href="docs/screenshots/gymnasium-cartpole.png?raw=true"><img src="docs/screenshots/gymnasium-cartpole.png" width="100%" alt="A cart balancing a nearly upright pole, with the left and right push controls visible."></a><br>
+      <strong>Gymnasium</strong> · CartPole
+    </td>
+    <td width="50%" align="center" valign="bottom">
+      <a href="docs/screenshots/minatar-breakout.png?raw=true"><img src="docs/screenshots/minatar-breakout.png" width="100%" alt="A paused 10 × 10 grid with blue bricks, an orange ball and a purple paddle."></a><br>
+      <strong>MinAtar</strong> · Breakout
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center" valign="bottom">
+      <a href="docs/screenshots/procgen-bossfight.png?raw=true"><img src="docs/screenshots/procgen-bossfight.png" width="100%" alt="A ship facing a boss against a colorful star field, with movement and fire controls visible."></a><br>
+      <strong>Procgen</strong> · BossFight
+    </td>
+    <td width="50%" align="center" valign="bottom">
+      <a href="docs/screenshots/atari-breakout.png?raw=true"><img src="docs/screenshots/atari-breakout.png" width="100%" alt="The Atari playfield with six colored rows of bricks and a red paddle waiting to serve."></a><br>
+      <strong>Atari</strong> · Breakout
+    </td>
+  </tr>
+</table>
+
 ## Run locally
 
 ### Full installation (recommended)
