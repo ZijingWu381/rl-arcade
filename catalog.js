@@ -45,21 +45,25 @@ const library={classic:standard,minatar:mini.map(id=>other('minatar',id,id.split
 const nativeID=g=>g.key==='lander'?'LunarLander-v3':g.id;
 let api=null,preferNative=true,openGroups=new Set(['classic']);
 function installed(g){return !!api?.games.some(i=>g.suite===i.suite&&nativeID(g)===i.id)}
+const replayOnly=g=>!g.engine&&!installed(g);
 function nav(){
  const list=$('games'),query=$('filter').value.toLowerCase().trim();list.replaceChildren();
  for(const [suite,title] of Object.entries(names)){
   const matches=library[suite].filter(g=>(g.name+' '+g.id+' '+title).toLowerCase().includes(query));if(!matches.length)continue;
   const b=document.createElement('button'),open=!!query||openGroups.has(suite);
-  b.className='suite';b.setAttribute('aria-expanded',open);
-  b.innerHTML=icon(suite,19)+title+'<span class="space"></span><span class="num">'+matches.length+'</span>'+icon('chev');
+  b.className='suite';b.setAttribute('aria-expanded',open);b.dataset.suite=suite;
+  const availability=matches.every(replayOnly)?'Replay only':!api?'Play in browser':'';
+  b.innerHTML=icon(suite,19)+'<span>'+title+(availability?'<small class="availability">'+availability+'</small>':'')+'</span><span class="space"></span><span class="num">'+matches.length+'</span>'+icon('chev');
   b.onclick=()=>{if(query)$('filter').value='';if(open&&!query)openGroups.delete(suite);else openGroups.add(suite);nav()};list.append(b);
   if(open)for(const g of matches){
    const item=document.createElement('button'),on=episode.g.id===g.id&&episode.g.suite===g.suite;
    item.className='game'+(on?' selected':'');if(on)item.setAttribute('aria-current','true');
-   item.innerHTML=(suite==='classic'?'<canvas></canvas>':icon(installed(g)?'play':'plug',15))+'<span>'+esc(g.name)+'</span>';
+   const limited=replayOnly(g);
+   item.innerHTML=(suite==='classic'?'<canvas></canvas>':icon(limited?'film':'play',15))+'<span>'+esc(g.name)+'</span>';
    if(suite==='classic')art.icon(item.firstChild,g.key);
-   item.title=g.id+(suite!=='classic'&&!installed(g)?' · Requires installed environment':'');
-   item.onclick=()=>{drawer(false);$('filter').blur();if(suite!=='classic'&&!installed(g))connections(g);else{openGroups.add(suite);begin(g)}};list.append(item)
+   item.title=g.id+(limited?' · Replay only. Install locally for live play.':'');
+   if(limited){item.setAttribute('aria-haspopup','dialog');item.setAttribute('aria-label',g.name+' · '+title+' · Replay only')}
+   item.onclick=()=>{drawer(false);$('filter').blur();if(limited)connections(g);else{openGroups.add(suite);begin(g)}};list.append(item)
   }
  }
  if(!list.children.length)list.innerHTML='<p>No games found.</p>'
@@ -71,19 +75,25 @@ async function call(path,data){
  const reply=await res.json();if(!res.ok)throw Error(reply.error||'Environment unavailable.');return reply
 }
 async function discover(){
- if(!['127.0.0.1','localhost'].includes(location.hostname))return;
- try{const found=await call('catalog');if(!Array.isArray(found.games))return;api=found;
- const titles=api.games.filter(g=>g.suite==='atari');if(titles.length)library.atari=titles.map(g=>other('atari',g.id,g.name));
- $('engineName').textContent='Bridge connected';nav();
- if(episode.t===0&&episode.g===standard[0]&&!running&&!replaying&&!busy){
-  const [path,query]=location.hash.slice(1).split('?');
-  const target=Object.values(library).flat().find(g=>g.suite+'/'+g.id===path&&installed(g));
-  if(target){
-   const speed=new URLSearchParams(query).get('speed');
-   const option=[...$('speed').options].find(o=>Number(o.value)===Number(speed));
-   if(option)speeds.set(target.key,option.value);
-   openGroups=new Set([target.suite]);begin(target)
-  }else if(installed(standard[0]))begin(standard[0])
+ if(['127.0.0.1','localhost'].includes(location.hostname)){
+  try{
+   const found=await call('catalog');
+   if(Array.isArray(found.games)){
+    api=found;
+    const titles=api.games.filter(g=>g.suite==='atari');
+    if(titles.length)library.atari=titles.map(g=>other('atari',g.id,g.name));
+    $('engineName').textContent='Bridge connected';nav()
+   }
+  }catch{} // A static preview on localhost has no Python bridge.
  }
- }catch{}
+ if(episode.t||episode.g!==standard[0]||running||replaying||busy||$('modal').open)return;
+ const [path,query]=location.hash.slice(1).split('?');
+ const target=Object.values(library).flat().find(g=>g.suite+'/'+g.id===path);
+ if(!target){if(installed(standard[0]))begin(standard[0]);return}
+ openGroups=new Set([target.suite]);
+ if(replayOnly(target)){nav();connections(target);return}
+ const speed=new URLSearchParams(query).get('speed');
+ const option=[...$('speed').options].find(o=>Number(o.value)===Number(speed));
+ if(option)speeds.set(target.key,option.value);
+ begin(target)
 }

@@ -2,6 +2,8 @@
 
 Play reinforcement learning environments, see the observations an agent receives and step through a recorded episode. Everything runs on your computer.
 
+**[Open the browser demo](https://zijingwu381.github.io/rl-arcade/)** to play four control tasks or replay a trajectory. MinAtar, Procgen and Atari are **replay only** in the demo. Install the local app for live play. The demo has no game server and reads recordings in your browser.
+
 [Run locally](#run-locally) · [Replay an agent](#replaying-an-agent) · [Contribute](CONTRIBUTING.md) · [Report a bug or suggest a game](https://github.com/ZijingWu381/rl-arcade/issues/new)
 
 ## Run locally

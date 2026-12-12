@@ -172,7 +172,11 @@ window.addEventListener('keydown',ev=>{
  const k=physicalKey(ev);
  if(ev.target===$('filter')){
   if(k==='Escape'){$('filter').value='';nav();ev.target.blur();drawer(false);focusGame()}
-  if(k==='Enter')$('games').querySelector('.game')?.click();
+  if(k==='Enter'&&!ev.isComposing){
+   // The result may open a dialog. Don't let Enter activate its close button too.
+   ev.preventDefault();
+   if(!ev.repeat)$('games').querySelector('.game')?.click()
+  }
   return
  }
  if(k==='Escape'){drawer(false);$('deck').classList.remove('full');pause();focusGame();return}
@@ -181,7 +185,7 @@ window.addEventListener('keydown',ev=>{
  if(k==='KeyR'||k==='KeyP'||k==='KeyF'||k==='Period'){
   ev.preventDefault();if(!ev.repeat)({KeyR:restart,KeyP:toggle,KeyF:expand,Period:single})[k]();return
  }
- if(k==='Enter'&&ev.target.matches('button:focus-visible')&&!ev.target.matches('.game'))return;
+ if((k==='Enter'||k==='Space')&&ev.target.matches('button:focus-visible,a[href]:focus-visible'))return;
  if(k==='Enter'||k==='Space'&&(replaying||isClassic()&&current().key!=='lander')){ev.preventDefault();if(!ev.repeat)toggle();return}
  if(replaying){if(['ArrowLeft','ArrowRight'].includes(k)){ev.preventDefault();seek(episode.t+(k==='ArrowLeft'?-1:1))}return}
  if(!ev.repeat&&(codeMap[k]||/^Digit[0-9]$/.test(k))){

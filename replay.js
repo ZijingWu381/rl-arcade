@@ -117,13 +117,14 @@ function listReplays(){
  pause();
  const items=historyList.map((e,i)=>'<div class="row reprow"><button data-episode="'+i+'">'+icon('play',15)+'<span>'+esc(e.g.name)+' <small>'+esc(e.label||e.source)+' · '+(e.frames.length-1)+' steps · Return '+fmt(e.frames.at(-1).total)+'</small></span></button><button aria-label="Export '+esc(e.g.name)+'" data-save="'+i+'">'+icon('download')+'</button></div>').join('');
  popup('Replays',(items||'<p>Play a game or import a trajectory to start your replay library.</p>')+'<p>The latest episodes stay in this tab. Export any you want to keep before closing it.</p><button class="outline" id="moreImport">'+icon('upload')+'Import trajectory</button>');
- $('moreImport').onclick=importDialog;
+ $('moreImport').onclick=()=>importDialog();
  document.querySelectorAll('[data-episode]').forEach(el=>el.onclick=()=>watch(historyList[el.dataset.episode]));
  document.querySelectorAll('[data-save]').forEach(el=>el.onclick=()=>save(historyList[el.dataset.save]))
 }
 function importDialog(error=''){
  popup('Import trajectory',(error?'<p style="color:#ffac91">'+esc(error)+'</p>':'')+'<p>Open one episode from a JSON file. The browser reads it locally. You can also drop it on the app.</p><button class="primary" id="choose">'+icon('upload')+'Choose JSON file</button><p>For <strong>T</strong> actions, include <strong>T + 1</strong> observations starting at reset. Rewards are optional. Export a recording to get a working example.</p><pre>{"env_id":"MountainCar-v0",\n "observations":[[-0.5,0],[-0.501,-0.001]],\n "actions":[0], "rewards":[-1]}</pre><details><summary>Formats and fidelity</summary><p>Use numeric vectors for the four base tasks. Pass observation values before any normalization for a meaningful scene. Lunar terrain and legs are schematic without scenes.</p><p>For MinAtar use 10 × 10 × C binary arrays. For Procgen and Atari use RGB byte arrays in H × W × 3 order or objects with w, h and base64 rgb. Supply suite and action_meanings for custom mappings.</p><p>CartPole, Acrobot and MountainCar can reconstruct from initial_observation plus actions. This recomputes rewards and can drift. Seed alone is insufficient. Maximum file size is 128 MiB.</p></details>');
- $('choose').onclick=()=>$('file').click()
+ $('choose').onclick=()=>$('file').click();
+ $('choose').focus({preventScroll:true})
 }
 async function loadFile(file){
  if(!file)return;pause();

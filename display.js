@@ -7,15 +7,39 @@ function popup(title,html){
 }
 $('close').onclick=()=>$('modal').close();
 $('modal').onclick=e=>{if(e.target===$('modal')){let r=$('modal').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('modal').close()}};
+function browserOptions(g){
+ const local=$('project').href+'#run-locally';
+ const info={
+  minatar:['the MinAtar Python package','10 × 10 binary object channels'],
+  procgen:['EnvPool for Procgen','64 × 64 RGB frames'],
+  atari:['the Arcade Learning Environment (ALE) and the game ROM','original RGB frames']
+ };
+ let body;
+ if(g){
+  const [engine,obs]=info[g.suite];
+  const issue=api?.issues?.[g.suite];
+  body='<div class="formatLine">'+icon('film',17)+'Replay only</div>'+
+   '<p>Live play requires '+engine+' on your computer. '+(api?'This environment is unavailable in your installation.':'This page runs without a game server.')+'</p>'+
+   (issue?'<p>'+esc(issue)+'</p>':'')+
+   '<p>Replay a JSON trajectory with '+obs+'. The file stays in your browser.</p>'+
+   '<dl class="recordFormat"><dt>suite</dt><dd>'+esc(g.suite)+'</dd><dt>env_id</dt><dd>'+esc(g.id)+'</dd></dl>';
+ }else{
+  body='<p><strong>Play in browser</strong><br>CartPole, MountainCar, Acrobot and LunarLander use approximate browser models. Install the local app to run Gymnasium itself.</p>'+
+   '<p><strong>Replay only</strong><br>MinAtar, Procgen and Atari need local software for live play. You can import recordings from all four suites here.</p>';
+ }
+ popup(g?names[g.suite]+' · '+g.name:'Browser mode',body+
+  '<div class="localOptions"><button id="openImport" class="primary">'+icon('upload',16)+'Import trajectory</button>'+
+  '<a class="outline" target="_blank" rel="noopener" href="'+local+'">Local setup '+icon('chev',15)+'</a></div>');
+ $('openImport').onclick=()=>g?$('file').click():importDialog()
+}
 function connections(g){
- drawer(false);let parts=g?'<p><strong>'+esc(names[g.suite]+' / '+g.name)+'</strong> needs the installed environment for live play. Recorded observations work offline.</p>':'';
- if(api){
-  parts+=Object.keys(names).map(s=>'<div class="row entry"><b>'+names[s]+'</b><small>'+esc(api.backends?.[s]||'')+'</small><span class="space"></span>'+api.games.filter(g=>g.suite===s).length+' available</div>').join('');
-  if(g&&api.issues[g.suite])parts+='<p>'+esc(api.issues[g.suite])+'</p>';
-  parts+='<p>For the four control tasks, select the browser models or the installed Gymnasium environments. Changing engines starts a new episode.</p><button id="switch" class="outline">'+(preferNative?'Use browser models':'Use installed Gymnasium')+'</button>'
- }else parts+='<p>The standalone file includes the four control tasks and replays. For the full library, double-click <strong>Play RL Arcade.command</strong> on Mac or <strong>Play RL Arcade.cmd</strong> on Windows. The launcher uses uv to open the connected app in a new tab.</p><p>Or start the server from the app folder.</p><pre>uv run --script bridge.py</pre><p>Then open <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener">127.0.0.1:8765</a>. See BRIDGE.md for requirements.</p>';
+ drawer(false);
+ if(g||!api)return browserOptions(g);
+ let parts='';
+ parts+=Object.keys(names).map(s=>'<div class="row entry"><b>'+names[s]+'</b><small>'+esc(api.backends?.[s]||'')+'</small><span class="space"></span>'+api.games.filter(g=>g.suite===s).length+' available</div>').join('');
+ parts+='<p>For the four control tasks, select the browser models or the installed Gymnasium environments. Changing engines starts a new episode.</p><button id="switch" class="outline">'+(preferNative?'Use browser models':'Use installed Gymnasium')+'</button>';
  parts+='<p>MinAtar uses object channels. Procgen and single-player Atari use RGB images. The available titles depend on your installation.</p><button id="openImport" class="outline">'+icon('upload')+'Import trajectory</button>';
- popup(g?'Connect '+names[g.suite]:'Game engines',parts);
+ popup('Game engines',parts);
  if($('switch'))$('switch').onclick=()=>{preferNative=!preferNative;$('modal').close();begin(live.g.suite==='classic'?live.g:standard[0])};
  $('openImport').onclick=()=>importDialog()
 }

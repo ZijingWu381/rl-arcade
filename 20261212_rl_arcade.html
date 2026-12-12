@@ -27,6 +27,20 @@ dialog{background:#1b1c26;color:var(--text);border:1px solid #38394a;border-radi
 @media(max-width:940px){aside{transform:translateX(-101%);width:260px}.mobile{display:flex!important}aside.open{transform:none}.brand .plain{margin-left:auto}#shell{margin-left:0}header{height:60px;gap:11px}#sub{margin-bottom:14px}main{padding-top:22px}}
 @media(max-width:730px){.wide{display:none}#heading{flex-wrap:wrap;gap:10px;margin-bottom:12px}#goal{margin-top:4px}#stats{gap:20px}#stats div{display:flex;align-items:baseline;gap:6px}#stats strong{font-size:17px}#stats small{font-size:12px}#toolbar{flex-wrap:wrap;justify-content:center}#controls{order:6;width:100%;padding-top:6px;border-top:1px solid var(--edge);margin-top:5px;gap:8px}#controls:empty{display:none}#controls button{padding:4px;min-height:38px}#controls kbd{height:30px}#details{flex:1}#sub{gap:6px;flex-wrap:wrap}#sub .space{display:none}#signals,#agentOnly{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#agentOnly{padding:42px 0 8px}#agentOnly strong{margin:1px 0}#agentOnly .track{display:none}#stage:has(#agentOnly:not([hidden])){aspect-ratio:auto;min-height:235px}#badge,#screenOpts{top:8px;font-size:11px}#badge{left:8px}#screenOpts{right:8px;gap:4px}#badge,#screenOpts button{height:26px;padding:0 7px}#screenOpts #expand{width:26px}#stage.pixels{height:clamp(300px,55vh,430px);padding-top:40px}#stage.pixels #screenOpts{top:5px}#last{font-size:12px}.row{gap:7px}#shape{font-size:11px}#finish strong{font-size:20px}#finish{padding:10px 14px}#sub #mode i{display:none}#import{padding:0 9px}main,header{padding-inline:14px}.tab{font-size:14px;margin:0;gap:5px}header{gap:7px}.tab small{display:none}}
 @media(max-width:510px){.tab>i,#import i,#view span{display:none}header{gap:4px}#keys{width:28px}#keys svg{width:19px}#toolbar{padding:8px}#play{padding:0 11px}#stats{gap:15px}#stats div{font-size:12px}#sub #details{flex-basis:100%;order:3}#watch{margin-left:auto}#scene{object-fit:contain}#toolbar .tool{width:31px}#speed{padding-left:4px}.readouts .row{flex-wrap:wrap}.signal small{font-size:12px}.primary{min-width:76px}#save{margin-left:2px}#deck{border-radius:10px}#goal{font-size:13px}.version{font-size:11px}.signal canvas{height:29px}}
+.suite:has(.availability){min-height:56px;align-items:center}
+.availability{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:1px}
+.suite[data-suite=classic] .availability{color:var(--mint)}
+.suite .num{flex-shrink:0}
+#project,.localOptions a{display:inline-flex;align-items:center;gap:7px;justify-content:center;border-radius:8px;text-decoration:none;font-weight:600}
+#project{padding:7px;font-size:13px;color:#bfc0d3}
+#project:hover,.localOptions a:hover{background:var(--edge);color:white}
+.formatLine{display:flex;align-items:center;gap:8px;color:#c4b7ff;font-weight:650}
+.recordFormat{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;background:var(--bg);padding:12px 14px;border-radius:8px;font:13px/1.5 var(--mono)}
+.recordFormat dt{color:var(--muted)}
+.recordFormat dd{margin:0;overflow-wrap:anywhere}
+.localOptions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.localOptions a{height:40px;color:var(--text)}
+@media(max-width:410px){.localOptions>*{width:100%}#project{padding-inline:3px}header{gap:2px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 #deck.loading:after{content:attr(data-loading);display:grid;place-items:center;position:absolute;inset:0;background:#111426cc;font-size:18px;font-weight:600}
 @media(min-width:941px) and (max-height:970px){
@@ -96,6 +110,7 @@ table.actions{font:500 13px/1.35 Space,system-ui;border-collapse:collapse;width:
   <button class="tab active" id="liveTab"><i data-icon="pad"></i>Play</button>
   <button class="tab" id="replayTab"><i data-icon="film"></i>Replays <small id="count" hidden></small></button>
   <span class="space"></span>
+  <a id="project" href="https://github.com/ZijingWu381/rl-arcade" target="_blank" rel="noopener" aria-label="RL Arcade on GitHub" title="Source and contributions on GitHub"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 7l-5 5 5 5m12-10 5 5-5 5M14.5 4l-5 16"/></svg><span class="wide">GitHub</span></a>
   <button id="import" class="outline"><i data-icon="upload"></i>Import<span class="wide">trajectory</span></button>
   <button id="keys" class="plain" title="Controls and help (?)" aria-label="Controls and help" data-icon="keyboard"></button>
  </header>
@@ -544,21 +559,25 @@ const library={classic:standard,minatar:mini.map(id=>other('minatar',id,id.split
 const nativeID=g=>g.key==='lander'?'LunarLander-v3':g.id;
 let api=null,preferNative=true,openGroups=new Set(['classic']);
 function installed(g){return !!api?.games.some(i=>g.suite===i.suite&&nativeID(g)===i.id)}
+const replayOnly=g=>!g.engine&&!installed(g);
 function nav(){
  const list=$('games'),query=$('filter').value.toLowerCase().trim();list.replaceChildren();
  for(const [suite,title] of Object.entries(names)){
   const matches=library[suite].filter(g=>(g.name+' '+g.id+' '+title).toLowerCase().includes(query));if(!matches.length)continue;
   const b=document.createElement('button'),open=!!query||openGroups.has(suite);
-  b.className='suite';b.setAttribute('aria-expanded',open);
-  b.innerHTML=icon(suite,19)+title+'<span class="space"></span><span class="num">'+matches.length+'</span>'+icon('chev');
+  b.className='suite';b.setAttribute('aria-expanded',open);b.dataset.suite=suite;
+  const availability=matches.every(replayOnly)?'Replay only':!api?'Play in browser':'';
+  b.innerHTML=icon(suite,19)+'<span>'+title+(availability?'<small class="availability">'+availability+'</small>':'')+'</span><span class="space"></span><span class="num">'+matches.length+'</span>'+icon('chev');
   b.onclick=()=>{if(query)$('filter').value='';if(open&&!query)openGroups.delete(suite);else openGroups.add(suite);nav()};list.append(b);
   if(open)for(const g of matches){
    const item=document.createElement('button'),on=episode.g.id===g.id&&episode.g.suite===g.suite;
    item.className='game'+(on?' selected':'');if(on)item.setAttribute('aria-current','true');
-   item.innerHTML=(suite==='classic'?'<canvas></canvas>':icon(installed(g)?'play':'plug',15))+'<span>'+esc(g.name)+'</span>';
+   const limited=replayOnly(g);
+   item.innerHTML=(suite==='classic'?'<canvas></canvas>':icon(limited?'film':'play',15))+'<span>'+esc(g.name)+'</span>';
    if(suite==='classic')art.icon(item.firstChild,g.key);
-   item.title=g.id+(suite!=='classic'&&!installed(g)?' · Requires installed environment':'');
-   item.onclick=()=>{drawer(false);$('filter').blur();if(suite!=='classic'&&!installed(g))connections(g);else{openGroups.add(suite);begin(g)}};list.append(item)
+   item.title=g.id+(limited?' · Replay only. Install locally for live play.':'');
+   if(limited){item.setAttribute('aria-haspopup','dialog');item.setAttribute('aria-label',g.name+' · '+title+' · Replay only')}
+   item.onclick=()=>{drawer(false);$('filter').blur();if(limited)connections(g);else{openGroups.add(suite);begin(g)}};list.append(item)
   }
  }
  if(!list.children.length)list.innerHTML='<p>No games found.</p>'
@@ -570,21 +589,27 @@ async function call(path,data){
  const reply=await res.json();if(!res.ok)throw Error(reply.error||'Environment unavailable.');return reply
 }
 async function discover(){
- if(!['127.0.0.1','localhost'].includes(location.hostname))return;
- try{const found=await call('catalog');if(!Array.isArray(found.games))return;api=found;
- const titles=api.games.filter(g=>g.suite==='atari');if(titles.length)library.atari=titles.map(g=>other('atari',g.id,g.name));
- $('engineName').textContent='Bridge connected';nav();
- if(episode.t===0&&episode.g===standard[0]&&!running&&!replaying&&!busy){
-  const [path,query]=location.hash.slice(1).split('?');
-  const target=Object.values(library).flat().find(g=>g.suite+'/'+g.id===path&&installed(g));
-  if(target){
-   const speed=new URLSearchParams(query).get('speed');
-   const option=[...$('speed').options].find(o=>Number(o.value)===Number(speed));
-   if(option)speeds.set(target.key,option.value);
-   openGroups=new Set([target.suite]);begin(target)
-  }else if(installed(standard[0]))begin(standard[0])
+ if(['127.0.0.1','localhost'].includes(location.hostname)){
+  try{
+   const found=await call('catalog');
+   if(Array.isArray(found.games)){
+    api=found;
+    const titles=api.games.filter(g=>g.suite==='atari');
+    if(titles.length)library.atari=titles.map(g=>other('atari',g.id,g.name));
+    $('engineName').textContent='Bridge connected';nav()
+   }
+  }catch{} // A static preview on localhost has no Python bridge.
  }
- }catch{}
+ if(episode.t||episode.g!==standard[0]||running||replaying||busy||$('modal').open)return;
+ const [path,query]=location.hash.slice(1).split('?');
+ const target=Object.values(library).flat().find(g=>g.suite+'/'+g.id===path);
+ if(!target){if(installed(standard[0]))begin(standard[0]);return}
+ openGroups=new Set([target.suite]);
+ if(replayOnly(target)){nav();connections(target);return}
+ const speed=new URLSearchParams(query).get('speed');
+ const option=[...$('speed').options].find(o=>Number(o.value)===Number(speed));
+ if(option)speeds.set(target.key,option.value);
+ begin(target)
 }
 
 // Frame zero is the reset observation. Frame t + 1 holds o[t + 1] and the
@@ -706,13 +731,14 @@ function listReplays(){
  pause();
  const items=historyList.map((e,i)=>'<div class="row reprow"><button data-episode="'+i+'">'+icon('play',15)+'<span>'+esc(e.g.name)+' <small>'+esc(e.label||e.source)+' · '+(e.frames.length-1)+' steps · Return '+fmt(e.frames.at(-1).total)+'</small></span></button><button aria-label="Export '+esc(e.g.name)+'" data-save="'+i+'">'+icon('download')+'</button></div>').join('');
  popup('Replays',(items||'<p>Play a game or import a trajectory to start your replay library.</p>')+'<p>The latest episodes stay in this tab. Export any you want to keep before closing it.</p><button class="outline" id="moreImport">'+icon('upload')+'Import trajectory</button>');
- $('moreImport').onclick=importDialog;
+ $('moreImport').onclick=()=>importDialog();
  document.querySelectorAll('[data-episode]').forEach(el=>el.onclick=()=>watch(historyList[el.dataset.episode]));
  document.querySelectorAll('[data-save]').forEach(el=>el.onclick=()=>save(historyList[el.dataset.save]))
 }
 function importDialog(error=''){
  popup('Import trajectory',(error?'<p style="color:#ffac91">'+esc(error)+'</p>':'')+'<p>Open one episode from a JSON file. The browser reads it locally. You can also drop it on the app.</p><button class="primary" id="choose">'+icon('upload')+'Choose JSON file</button><p>For <strong>T</strong> actions, include <strong>T + 1</strong> observations starting at reset. Rewards are optional. Export a recording to get a working example.</p><pre>{"env_id":"MountainCar-v0",\n "observations":[[-0.5,0],[-0.501,-0.001]],\n "actions":[0], "rewards":[-1]}</pre><details><summary>Formats and fidelity</summary><p>Use numeric vectors for the four base tasks. Pass observation values before any normalization for a meaningful scene. Lunar terrain and legs are schematic without scenes.</p><p>For MinAtar use 10 × 10 × C binary arrays. For Procgen and Atari use RGB byte arrays in H × W × 3 order or objects with w, h and base64 rgb. Supply suite and action_meanings for custom mappings.</p><p>CartPole, Acrobot and MountainCar can reconstruct from initial_observation plus actions. This recomputes rewards and can drift. Seed alone is insufficient. Maximum file size is 128 MiB.</p></details>');
- $('choose').onclick=()=>$('file').click()
+ $('choose').onclick=()=>$('file').click();
+ $('choose').focus({preventScroll:true})
 }
 async function loadFile(file){
  if(!file)return;pause();
@@ -1391,15 +1417,39 @@ function popup(title,html){
 }
 $('close').onclick=()=>$('modal').close();
 $('modal').onclick=e=>{if(e.target===$('modal')){let r=$('modal').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('modal').close()}};
+function browserOptions(g){
+ const local=$('project').href+'#run-locally';
+ const info={
+  minatar:['the MinAtar Python package','10 × 10 binary object channels'],
+  procgen:['EnvPool for Procgen','64 × 64 RGB frames'],
+  atari:['the Arcade Learning Environment (ALE) and the game ROM','original RGB frames']
+ };
+ let body;
+ if(g){
+  const [engine,obs]=info[g.suite];
+  const issue=api?.issues?.[g.suite];
+  body='<div class="formatLine">'+icon('film',17)+'Replay only</div>'+
+   '<p>Live play requires '+engine+' on your computer. '+(api?'This environment is unavailable in your installation.':'This page runs without a game server.')+'</p>'+
+   (issue?'<p>'+esc(issue)+'</p>':'')+
+   '<p>Replay a JSON trajectory with '+obs+'. The file stays in your browser.</p>'+
+   '<dl class="recordFormat"><dt>suite</dt><dd>'+esc(g.suite)+'</dd><dt>env_id</dt><dd>'+esc(g.id)+'</dd></dl>';
+ }else{
+  body='<p><strong>Play in browser</strong><br>CartPole, MountainCar, Acrobot and LunarLander use approximate browser models. Install the local app to run Gymnasium itself.</p>'+
+   '<p><strong>Replay only</strong><br>MinAtar, Procgen and Atari need local software for live play. You can import recordings from all four suites here.</p>';
+ }
+ popup(g?names[g.suite]+' · '+g.name:'Browser mode',body+
+  '<div class="localOptions"><button id="openImport" class="primary">'+icon('upload',16)+'Import trajectory</button>'+
+  '<a class="outline" target="_blank" rel="noopener" href="'+local+'">Local setup '+icon('chev',15)+'</a></div>');
+ $('openImport').onclick=()=>g?$('file').click():importDialog()
+}
 function connections(g){
- drawer(false);let parts=g?'<p><strong>'+esc(names[g.suite]+' / '+g.name)+'</strong> needs the installed environment for live play. Recorded observations work offline.</p>':'';
- if(api){
-  parts+=Object.keys(names).map(s=>'<div class="row entry"><b>'+names[s]+'</b><small>'+esc(api.backends?.[s]||'')+'</small><span class="space"></span>'+api.games.filter(g=>g.suite===s).length+' available</div>').join('');
-  if(g&&api.issues[g.suite])parts+='<p>'+esc(api.issues[g.suite])+'</p>';
-  parts+='<p>For the four control tasks, select the browser models or the installed Gymnasium environments. Changing engines starts a new episode.</p><button id="switch" class="outline">'+(preferNative?'Use browser models':'Use installed Gymnasium')+'</button>'
- }else parts+='<p>The standalone file includes the four control tasks and replays. For the full library, double-click <strong>Play RL Arcade.command</strong> on Mac or <strong>Play RL Arcade.cmd</strong> on Windows. The launcher uses uv to open the connected app in a new tab.</p><p>Or start the server from the app folder.</p><pre>uv run --script bridge.py</pre><p>Then open <a href="http://127.0.0.1:8765/" target="_blank" rel="noopener">127.0.0.1:8765</a>. See BRIDGE.md for requirements.</p>';
+ drawer(false);
+ if(g||!api)return browserOptions(g);
+ let parts='';
+ parts+=Object.keys(names).map(s=>'<div class="row entry"><b>'+names[s]+'</b><small>'+esc(api.backends?.[s]||'')+'</small><span class="space"></span>'+api.games.filter(g=>g.suite===s).length+' available</div>').join('');
+ parts+='<p>For the four control tasks, select the browser models or the installed Gymnasium environments. Changing engines starts a new episode.</p><button id="switch" class="outline">'+(preferNative?'Use browser models':'Use installed Gymnasium')+'</button>';
  parts+='<p>MinAtar uses object channels. Procgen and single-player Atari use RGB images. The available titles depend on your installation.</p><button id="openImport" class="outline">'+icon('upload')+'Import trajectory</button>';
- popup(g?'Connect '+names[g.suite]:'Game engines',parts);
+ popup('Game engines',parts);
  if($('switch'))$('switch').onclick=()=>{preferNative=!preferNative;$('modal').close();begin(live.g.suite==='classic'?live.g:standard[0])};
  $('openImport').onclick=()=>importDialog()
 }
@@ -1701,7 +1751,11 @@ window.addEventListener('keydown',ev=>{
  const k=physicalKey(ev);
  if(ev.target===$('filter')){
   if(k==='Escape'){$('filter').value='';nav();ev.target.blur();drawer(false);focusGame()}
-  if(k==='Enter')$('games').querySelector('.game')?.click();
+  if(k==='Enter'&&!ev.isComposing){
+   // The result may open a dialog. Don't let Enter activate its close button too.
+   ev.preventDefault();
+   if(!ev.repeat)$('games').querySelector('.game')?.click()
+  }
   return
  }
  if(k==='Escape'){drawer(false);$('deck').classList.remove('full');pause();focusGame();return}
@@ -1710,7 +1764,7 @@ window.addEventListener('keydown',ev=>{
  if(k==='KeyR'||k==='KeyP'||k==='KeyF'||k==='Period'){
   ev.preventDefault();if(!ev.repeat)({KeyR:restart,KeyP:toggle,KeyF:expand,Period:single})[k]();return
  }
- if(k==='Enter'&&ev.target.matches('button:focus-visible')&&!ev.target.matches('.game'))return;
+ if((k==='Enter'||k==='Space')&&ev.target.matches('button:focus-visible,a[href]:focus-visible'))return;
  if(k==='Enter'||k==='Space'&&(replaying||isClassic()&&current().key!=='lander')){ev.preventDefault();if(!ev.repeat)toggle();return}
  if(replaying){if(['ArrowLeft','ArrowRight'].includes(k)){ev.preventDefault();seek(episode.t+(k==='ArrowLeft'?-1:1))}return}
  if(!ev.repeat&&(codeMap[k]||/^Digit[0-9]$/.test(k))){
