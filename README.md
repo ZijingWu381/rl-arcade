@@ -1,10 +1,27 @@
-# RL Arcade
+<h1 align="center">
+  <a href="https://zijingwu381.github.io/rl-arcade/"><img src="docs/brand/joystick.png" width="17%" alt=""><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/wordmark-dark.svg">
+    <img src="docs/brand/wordmark.svg" width="56%" alt="RL Arcade">
+  </picture></a>
+</h1>
 
-Play reinforcement learning environments, see the observations an agent receives and step through a recorded episode. Everything runs on your computer.
+<p align="center"><strong>Play reinforcement learning benchmarks from the agent’s point of view.</strong></p>
 
-**[Open the browser demo](https://zijingwu381.github.io/rl-arcade/)** to play four control tasks or replay a trajectory. MinAtar, Procgen and Atari are **replay only** in the demo. Install the local app for live play. The demo has no game server and reads recordings in your browser.
+<p align="center">
+  <a href="https://zijingwu381.github.io/rl-arcade/"><img src="docs/brand/demo.svg" alt="Play demo"></a>
+  <a href="#run-locally"><img src="docs/brand/catalog.svg" alt="Local catalog of 129 games"></a>
+  <a href="LICENSE"><img src="docs/brand/license.svg" alt="MIT license"></a>
+</p>
 
-[Run locally](#run-locally) · [Replay an agent](#replaying-an-agent) · [Contribute](CONTRIBUTING.md) · [Report a bug or suggest a game](https://github.com/ZijingWu381/rl-arcade/issues/new)
+<p align="center">
+  <a href="#run-locally">Run locally</a> ·
+  <a href="#playing">Controls</a> ·
+  <a href="#replaying-an-agent">Replay format</a> ·
+  <a href="CONTRIBUTING.md">Contribute</a> ·
+  <a href="https://github.com/ZijingWu381/rl-arcade/issues">Issues</a>
+</p>
+
+The [demo](https://zijingwu381.github.io/rl-arcade/) runs four browser models. MinAtar, Procgen and Atari are **replay only** online. [Run locally](#run-locally) to play all four suites. Your recordings stay in the browser.
 
 ## Run locally
 

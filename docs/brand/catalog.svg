@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="142" height="26" viewBox="0 0 142 26" role="img" aria-label="Local catalog, 129 games">
+  <rect width="142" height="26" rx="5" fill="#303142"/>
+  <path fill="#67dfb9" d="M62 0H137Q142 0 142 5V21Q142 26 137 26H62Z"/>
+  <path fill="#cecbec" d="M9 7h5v5H9zm7 0h5v5h-5zm-7 7h5v5H9zm7 0h5v5h-5z"/>
+  <g font-family="Arial,Helvetica,sans-serif" font-size="12">
+    <text x="42" y="17.5" text-anchor="middle" fill="#fff">Local</text>
+    <text x="102" y="17.5" text-anchor="middle" font-weight="bold" fill="#162834">129 games</text>
+  </g>
+</svg>
