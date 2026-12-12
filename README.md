@@ -1,15 +1,37 @@
 # RL Arcade
 
-[Launch instructions](BRIDGE.md) · [Standalone HTML](20261212_rl_arcade.html)
+Play reinforcement learning environments, see the observations an agent receives and step through a recorded episode. Everything runs on your computer.
 
-Play reinforcement learning tasks from an agent’s point of view, inspect observations and rewards, and replay recorded trajectories.
+[Run locally](#run-locally) · [Replay an agent](#replaying-an-agent) · [Contribute](CONTRIBUTING.md) · [Report a bug or suggest a game](https://github.com/ZijingWu381/rl-arcade/issues/new)
 
-| Mode | How to start | What runs |
+## Run locally
+
+**Try it without Python.** Open [the standalone HTML file](20261212_rl_arcade.html) on GitHub, choose **Download raw file** and open the saved file in a browser. Try CartPole, MountainCar, Acrobot or LunarLander, or drag in a recorded trajectory from any supported suite. The four browser models approximate the environments. Use the Python version when exact simulator behavior matters.
+
+**Play the installed environments.** Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run
+
+```sh
+git clone https://github.com/ZijingWu381/rl-arcade.git
+cd rl-arcade
+uv run --script bridge.py --port 0 --open
+```
+
+You can also [download the ZIP](https://github.com/ZijingWu381/rl-arcade/archive/refs/heads/main.zip), extract it and open **Play RL Arcade.command** on macOS or **Play RL Arcade.cmd** on Windows. The first launch downloads several hundred MB of dependencies. Keep the terminal open while playing. Press Ctrl+C to stop.
+
+| Suite | Local engine | What the agent sees |
 |---|---|---|
-| Full local app | Install [uv](https://docs.astral.sh/uv/), then open **Play RL Arcade.command** on macOS or **Play RL Arcade.cmd** on Windows. | The Python bridge uses installed Gymnasium, MinAtar, EnvPool and ALE environments. |
-| Browser only | Download and open the standalone HTML, or serve it as a static site. | Four browser models plus trajectory replay for all supported suites. |
+| Classic control and LunarLander | Gymnasium | State vector alongside a separate rendering |
+| MinAtar | Original MinAtar | 10 × 10 binary object channels |
+| Procgen | EnvPool's adaptation of OpenAI Procgen | 64 × 64 RGB |
+| Atari | Arcade Learning Environment via ale-py | Raw RGB frames at each game's resolution |
 
-Reopen the launcher if the local URL expires. The connected app uses the environment's own frames. See [BRIDGE.md](BRIDGE.md) for backend versions and observation formats.
+The [Python bridge](BRIDGE.md) lists games available in your installation. It listens on your computer only. Recordings stay in the browser tab until you export them.
+
+**Try one transition.** Select MinAtar Breakout, enable **Step mode** and press **D**. The requested action should be 3 (right). Compare it with the applied action to see whether the environment repeated the previous move. Open **Replay** to inspect the transition.
+
+## Contributing
+
+Have a game to suggest, a control that feels wrong or a trajectory that fails to load? [Open an issue](https://github.com/ZijingWu381/rl-arcade/issues/new) or [send a pull request](CONTRIBUTING.md). Short reports with the game, action and expected observation are especially helpful.
 
 ## Playing
 
@@ -73,14 +95,12 @@ For the four Gymnasium games, `render_png` contains T + 1 base64 PNG images from
 
 With just initial_observation plus actions, CartPole, MountainCar and Acrobot can reconstruct an approximate episode. This uses the browser equations and recomputes rewards. A seed alone cannot recover an external trajectory. For step-by-step observations from a wrapped agent, preserve the mapping between its inputs and raw environment data.
 
-## Local files
-
-For static hosting on GitHub Pages, copy `20261212_rl_arcade.html` to `index.html` in the publishing directory. The file includes its scripts, styles, font and notices. The page opens recordings in the browser. It only looks for a Python bridge when served from localhost or 127.0.0.1. Keep episode files out of the published directory.
-
-The build command `python3 build.py` assembles the standalone HTML from the JS, stylesheet, font and template. The packaged launcher reads this HTML beside bridge.py. The installed environments supply their own observations. The bundled [Planck 1.4.2](https://www.npmjs.com/package/planck/v/1.4.2) library retains its MIT notice. [Space Grotesk](https://fontsource.org/fonts/space-grotesk) is included under the SIL Open Font License in FONT-LICENSE.txt.
-
 ## Browser checks on December 12, 2026
 
 To check keyboard focus, open Acrobot in Step mode. Press D, A and → in turn. The counter should advance once per key and the action IDs should be 2, 0 and 2. Search for “d” and verify that the counter stays put. After Escape, D should send 2 again. Switch to MinAtar Breakout and verify D and → both request 3, even when a sticky action changes the applied ID.
 
 Chrome on Apple silicon opened all 4 Gymnasium, 5 MinAtar, 16 Procgen and 104 registered single-player ALE v5 entries. Each reset showed its expected stickiness and one row per action in the Actions dialog. In MinAtar Breakout at 0.1×, a D tap followed by an A tap before the next tick sent IDs 3 then 1. Holding D for four steps moved the paddle from column 4 to 8 in that check. All four connected Gymnasium games retained their agent vectors and native frames after export and reimport. These interface checks cover representative inputs. Full playthroughs, numerical parity, every Atari game mode and Windows remain unverified.
+
+## License
+
+RL Arcade's own code and documentation use the [MIT License](LICENSE). The browser models draw on [Gym and Gymnasium](third_party/gym-MIT.txt). [Planck](planck.min.js) includes its own notices and [Space Grotesk](third_party/space-grotesk-OFL.txt) uses the SIL Open Font License. External environments, assets and games retain their respective terms. This repository includes no Atari ROMs.

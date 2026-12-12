@@ -15,6 +15,7 @@ node_modules/
 *.npz
 *.npy
 *.rom
+*.bin
 *.a26
 roms/
 recordings/
