@@ -22,9 +22,9 @@ The [demo](https://zijingwu381.github.io/rl-arcade/) runs four browser models. M
 
 ## Run locally
 
-**Try it without Python.** Open [the standalone HTML file](20261212_rl_arcade.html) on GitHub, choose **Download raw file** and open the saved file in a browser. Try CartPole, MountainCar, Acrobot or LunarLander, or drag in a recorded trajectory from any supported suite. The four browser models approximate the environments. Use the Python version when exact simulator behavior matters.
+### Full installation (recommended)
 
-**Play the installed environments.** Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run
+Play all four suites with their local engines. Install [uv](https://docs.astral.sh/uv/getting-started/installation/), then run these commands in a terminal.
 
 ```sh
 git clone https://github.com/ZijingWu381/rl-arcade.git
@@ -32,7 +32,9 @@ cd rl-arcade
 uv run --script bridge.py --port 0 --open
 ```
 
-You can also [download the ZIP](https://github.com/ZijingWu381/rl-arcade/archive/refs/heads/main.zip), extract it and open **Play RL Arcade.command** on macOS or **Play RL Arcade.cmd** on Windows. The first launch downloads several hundred MB of dependencies. Keep the terminal open while playing. Press Ctrl+C to stop.
+**Without Git**, install uv and [download the ZIP](https://github.com/ZijingWu381/rl-arcade/archive/refs/heads/main.zip). Extract it and open **Play RL Arcade.command** on macOS or **Play RL Arcade.cmd** on Windows.
+
+The first launch downloads several hundred MB of dependencies. Keep the terminal open while playing. Press Ctrl+C to stop.
 
 | Suite | Local engine | What the agent sees |
 |---|---|---|
@@ -44,6 +46,12 @@ You can also [download the ZIP](https://github.com/ZijingWu381/rl-arcade/archive
 The [Python bridge](BRIDGE.md) lists games available in your installation. It listens on your computer only. Recordings stay in the browser tab until you export them.
 
 **Try one transition.** Select MinAtar Breakout, enable **Step mode** and press **D**. The requested action should be 3 (right). Compare it with the applied action to see whether the environment repeated the previous move. Open **Replay** to inspect the transition.
+
+### Try it without Python
+
+Open the [standalone HTML file](20261212_rl_arcade.html) on GitHub, choose **Download raw file** and open the saved file in your browser.
+
+Play approximate versions of CartPole, MountainCar, Acrobot and LunarLander, or drag in a recorded trajectory from any supported suite. Use the full installation when exact simulator behavior matters.
 
 ## Contributing
 
