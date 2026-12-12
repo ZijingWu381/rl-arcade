@@ -1,8 +1,5 @@
 <h1 align="center">
-  <a href="https://zijingwu381.github.io/rl-arcade/"><img src="docs/brand/joystick.png" width="17%" alt=""><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="docs/brand/wordmark-dark.svg">
-    <img src="docs/brand/wordmark.svg" width="56%" alt="RL Arcade">
-  </picture></a>
+  <a href="https://zijingwu381.github.io/rl-arcade/"><img src="docs/brand/joystick.png" width="17%" alt=""><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/wordmark-dark.svg"><img src="docs/brand/wordmark.svg" width="56%" alt="RL Arcade"></picture></a>
 </h1>
 
 <p align="center"><strong>Play reinforcement learning benchmarks from the agent’s point of view.</strong></p>
