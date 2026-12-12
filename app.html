@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>RL Arcade</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='5' fill='%239f91ff'/%3E%3Cpath d='M4 10h8M8 6v8M14 9h2' stroke='black' stroke-width='2'/%3E%3C/svg%3E">
+<style>
+/* STYLES */
+</style></head>
+<body>
+<aside id="library">
+ <div class="brand"><svg viewBox="0 0 32 26" width="35" aria-hidden="true"><path fill="#b2a1ff" d="M6 2h20v3h3v6h2v11h-3v2h-5v-2h-3v-3h-8v3H9v2H4v-2H1V11h2V5h3z"/><path fill="#211c36" d="M8 7h3v3h3v3h-3v3H8v-3H5v-3h3zm10 5h3v3h-3zm5-4h3v3h-3z"/></svg>RL Arcade<button id="closeNav" class="plain mobile" aria-label="Close library" data-icon="x"></button></div>
+ <div class="search"><i data-icon="search"></i><input id="filter" type="search" aria-label="Search games" placeholder="Search games" autocomplete="off"><kbd>/</kbd></div>
+ <nav id="games" aria-label="Environments"></nav>
+ <button id="engine"><i data-icon="plug"></i><span id="engineName">Browser mode</span><i data-icon="chev"></i></button>
+</aside>
+<div id="shade" hidden></div>
+<div id="shell">
+ <header>
+  <button id="menu" class="plain mobile" aria-label="Open game library" data-icon="menu"></button>
+  <button class="tab active" id="liveTab"><i data-icon="pad"></i>Play</button>
+  <button class="tab" id="replayTab"><i data-icon="film"></i>Replays <small id="count" hidden></small></button>
+  <span class="space"></span>
+  <button id="import" class="outline"><i data-icon="upload"></i>Import<span class="wide">trajectory</span></button>
+  <button id="keys" class="plain" title="Controls and help (?)" aria-label="Controls and help" data-icon="keyboard"></button>
+ </header>
+ <main>
+  <section id="heading">
+   <div><div class="titleRow"><h1 id="title"></h1><span class="version" id="version"></span></div><p id="goal"></p></div>
+   <div id="stats">
+    <div>Step<strong id="step"></strong></div><div>Reward<strong id="reward"></strong></div><div>Return<strong id="score"></strong></div>
+   </div>
+  </section>
+  <section id="deck">
+   <div id="stage">
+    <canvas id="scene" tabindex="0" width="600" height="400" aria-label="Live environment"></canvas>
+    <div id="agentOnly" hidden></div>
+    <div id="badge"><b></b><span id="status">Ready</span></div>
+    <div id="screenOpts">
+      <button id="view" title="Toggle scene and agent input" aria-label="Toggle scene and agent input"><i data-icon="eye"></i><span>Agent view</span></button>
+      <button id="expand" title="Fullscreen (F)" aria-label="Fullscreen" data-icon="expand"></button>
+    </div>
+    <div id="finish" hidden><strong></strong><span></span></div>
+   </div>
+   <div id="timeline" hidden>
+    <button id="back" aria-label="Previous step" title="Previous step (←)" data-icon="prev"></button><input id="seek" aria-label="Replay step" type="range" min="0" max="0" value="0"><button id="next" aria-label="Next step" title="Next step (→)" data-icon="step"></button><output id="time"></output>
+   </div>
+   <div id="toolbar">
+    <button class="primary" id="play"></button>
+    <button id="reset" class="tool" aria-label="Restart" title="Restart (R)" data-icon="reset"></button>
+    <button id="single" class="tool" title="Advance one step (.)" aria-label="Advance one step" data-icon="step"></button>
+    <label class="speed"><select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><i data-icon="down"></i></label>
+    <label id="keyFocus" title="Focus game controls · shows the last game key received">
+     <i data-icon="keyboard"></i>
+     <input id="gameKeys" aria-label="Game keyboard controls" placeholder="Keys" type="text" inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="0">
+    </label>
+    <span class="space"></span>
+    <output id="pending" hidden></output>
+    <div id="controls"></div>
+    <button id="save" class="tool" aria-label="Export trajectory" title="Export trajectory" data-icon="download"></button>
+   </div>
+  </section>
+  <div id="sub">
+   <div class="engineInfo"><span id="details"></span><span id="sticky"></span></div><span class="space"></span>
+   <button id="actionsButton"><i data-icon="pad"></i>Actions</button>
+   <button id="mode" aria-pressed="false"><i data-icon="steps"></i><span>Step mode</span><b></b></button>
+   <button id="watch"><i data-icon="replay"></i>Replay</button>
+  </div>
+  <section class="readouts">
+   <div class="row"><h2 id="obsTitle">Observation</h2><span id="shape"></span><span class="space"></span><span id="last"></span></div>
+   <div id="signals"></div>
+  </section>
+ </main>
+</div>
+<dialog id="modal" aria-labelledby="dialogTitle"><div class="row"><h2 id="dialogTitle"></h2><span class="space"></span><button class="plain" id="close" aria-label="Close dialog" data-icon="x"></button></div><div id="content"></div></dialog>
+<input type="file" id="file" accept="application/json,.json" hidden>
+<div id="toast" role="status" hidden></div>
+<script>
+/* PLANCK */
+</script>
+<script>
+"use strict";
+/* MODULES */
+</script>
+</body></html>

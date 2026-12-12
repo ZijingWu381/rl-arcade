@@ -1,0 +1,22 @@
+# Machine-local files and environments
+.DS_Store
+._*
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+node_modules/
+
+# Local packages, game data and episode exports
+*.zip
+*.json
+*.jsonl
+*.npz
+*.npy
+*.rom
+*.a26
+roms/
+recordings/
+trajectories/
+replays/
