@@ -26,7 +26,7 @@ const procControls={
  leaper:{...cardinal('Hop '),hint:'Finish each hop before starting another. A diagonal input takes the horizontal direction.'},
  maze:{...cardinal('Step '),hint:'Move through the maze one cell at a time. Diagonal inputs take the horizontal direction.'},
  miner:{LEFT:'Dig left',RIGHT:'Dig right',UP:'Dig up',DOWN:'Dig down',hint:'Dig through soil and push boulders sideways. Diagonal inputs take the horizontal direction.'},
- ninja:{...runningControls,UP:'Charge jump',D:'Throw ahead',A:'Throw high',W:'Throw up',S:'Throw low',Q:'Throw ahead',E:'Throw ahead',hint:'Hold W or Space to charge, then release to jump. Throw angles are relative to your facing direction.'},
+ ninja:{...runningControls,UP:'Charge jump',D:'Throw ahead',A:'Throw high',W:'Throw up',S:'Throw low',Q:'Throw ahead',E:'Throw ahead',hint:'Repeat W or Space to charge, then press X to jump. Throw angles are relative to your facing direction.'},
  plunder:{LEFT:'Sail left',RIGHT:'Sail right',D:'Fire up',hint:'Move horizontally and fire upward at the marked targets.'},
  starpilot:{...cardinal('Fly '),D:'Fire right',A:'Fire left',W:'Fire right',S:'Fire right',Q:'Fire right',E:'Fire right',hint:'Space fires forward. J fires backward.'}
 };

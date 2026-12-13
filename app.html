@@ -18,7 +18,7 @@
 <div id="shade" hidden></div>
 <div id="shell">
  <header>
-  <button id="menu" class="plain mobile" aria-label="Open game library" data-icon="menu"></button>
+  <button id="menu" class="plain mobile" aria-label="Open game library"><i data-icon="menu"></i><span>Games</span></button>
   <button class="tab active" id="liveTab"><i data-icon="pad"></i>Play</button>
   <button class="tab" id="replayTab"><i data-icon="film"></i>Replays <small id="count" hidden></small></button>
   <span class="space"></span>
@@ -48,10 +48,14 @@
     <button id="back" aria-label="Previous step" title="Previous step (←)" data-icon="prev"></button><input id="seek" aria-label="Replay step" type="range" min="0" max="0" value="0"><button id="next" aria-label="Next step" title="Next step (→)" data-icon="step"></button><output id="time"></output>
    </div>
    <div id="toolbar">
+    <div id="playMode" role="group" aria-label="Play mode">
+     <button id="mode" aria-pressed="true" title="Wait for an action on every step"><i data-icon="steps"></i>Step mode</button>
+     <button id="realtime" aria-pressed="false" title="Keep stepping between actions"><i data-icon="clock"></i>Real-time RL</button>
+    </div>
     <button class="primary" id="play"></button>
     <button id="reset" class="tool" aria-label="Restart" title="Restart (R)" data-icon="reset"></button>
-    <button id="single" class="tool" title="Advance one step (.)" aria-label="Advance one step" data-icon="step"></button>
-    <label class="speed"><select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><i data-icon="down"></i></label>
+    <button id="single" class="tool" title="Switch to Step mode and advance once (.)" aria-label="Switch to Step mode and advance once" data-icon="step"></button>
+    <label class="speed" hidden><select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><i data-icon="down"></i></label>
     <label id="keyFocus" title="Focus game controls · shows the last game key received">
      <i data-icon="keyboard"></i>
      <input id="gameKeys" aria-label="Game keyboard controls" placeholder="Keys" type="text" inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="0">
@@ -65,7 +69,6 @@
   <div id="sub">
    <div class="engineInfo"><span id="details"></span><span id="sticky"></span></div><span class="space"></span>
    <button id="actionsButton"><i data-icon="pad"></i>Actions</button>
-   <button id="mode" aria-pressed="false"><i data-icon="steps"></i><span>Step mode</span><b></b></button>
    <button id="watch"><i data-icon="replay"></i>Replay</button>
   </div>
   <section class="readouts">

@@ -1,7 +1,7 @@
 const held=new Map();
 let lastAction=1,timer=null,inflight=false,nextTick=0,waiting=null,inTransit=null;
 const speeds=new Map(),manual=[],opening=[],taps=[];
-let resumeAfterStep=false,preferredStepMode=false;
+let resumeAfterStep=false,preferredStepMode=true,stepMode=preferredStepMode;
 // Some browsers with shortcut extensions consume single letters on buttons
 // and canvases. Use an actual input for game focus, without accepting text.
 const gameKeys=$('gameKeys');
@@ -124,16 +124,15 @@ async function advance(a){
   inflight=false;inTransit=null;
   if(waiting){const next=waiting;waiting=null;begin(next)}
   else if(manual.length&&stepMode&&!replaying)advance(manual.shift());
-  else if(resumeAfterStep&&!running&&!replaying&&!end(frame())){resumeAfterStep=false;setTimeout(start,0)}
+  else if(resumeAfterStep&&!running&&!replaying&&!stepMode&&!end(frame())){resumeAfterStep=false;timer=setTimeout(start,0)}
  }
 }
+// Only real-time RL and replay advance on a clock.
 function start(){
- if(busy||running)return;
+ if(busy||running||(!replaying&&stepMode))return;
  focusGame();
  if(inflight){resumeAfterStep=true;return}
  if(replaying&&episode.t===episode.frames.length-1)episode.t=0;
- if(!replaying&&(end(frame())||episode.full)){begin(current());return}
- if(!replaying)preferredStepMode=stepMode=false;
  running=true;nextTick=performance.now();tick()
 }
 function tick(){
@@ -148,14 +147,29 @@ function tick(){
   advance(a).then(schedule)
  }
 }
-function toggle(){if(running)pause();else start()}
+function toggle(){
+ if(busy)return;
+ if(running)return pause();
+ if(!replaying&&(end(frame())||episode.full))return restart();
+ if(!replaying&&stepMode)return single();
+ start()
+}
+function setStepMode(on){
+ if(replaying||busy||stepMode===on)return;
+ preferredStepMode=stepMode=on;pause();focusGame()
+}
 function single(){
  if(replaying)return seek(episode.t+1);
- const a=resolveAction();if(!stepMode)pause();preferredStepMode=stepMode=true;manualStep(a)
+ if(busy||end(frame())||episode.full)return;
+ const a=resolveAction();
+ setStepMode(true);
+ if(a<0)return toast('Choose an action. This game has no neutral step.');
+ manualStep(a)
 }
 function restart(){if(replaying)seek(0);else begin(current())}
 $('play').onclick=toggle;$('reset').onclick=restart;$('single').onclick=single;
-$('mode').onclick=()=>{pause();preferredStepMode=stepMode=!stepMode;render()};
+$('mode').onclick=()=>setStepMode(true);
+$('realtime').onclick=()=>setStepMode(false);
 async function expand(){
  const deck=$('deck');
  if(document.fullscreenElement)await document.exitFullscreen();
@@ -185,7 +199,10 @@ window.addEventListener('keydown',ev=>{
  if(k==='KeyR'||k==='KeyP'||k==='KeyF'||k==='Period'){
   ev.preventDefault();if(!ev.repeat)({KeyR:restart,KeyP:toggle,KeyF:expand,Period:single})[k]();return
  }
- if((k==='Enter'||k==='Space')&&ev.target.matches('button:focus-visible,a[href]:focus-visible'))return;
+ if((k==='Enter'||k==='Space')&&ev.target.matches('button:focus-visible,a[href]:focus-visible')){
+  if(ev.repeat)ev.preventDefault();
+  return
+ }
  if(k==='Enter'||k==='Space'&&(replaying||isClassic()&&current().key!=='lander')){ev.preventDefault();if(!ev.repeat)toggle();return}
  if(replaying){if(['ArrowLeft','ArrowRight'].includes(k)){ev.preventDefault();seek(episode.t+(k==='ArrowLeft'?-1:1))}return}
  if(!ev.repeat&&(codeMap[k]||/^Digit[0-9]$/.test(k))){

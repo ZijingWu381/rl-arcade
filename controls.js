@@ -47,7 +47,7 @@ function inputFor(e,key){
 }
 function resolveAction(pressed=null){
  const e=episode,a=e.actions,list=[...held.values()],last=list.at(-1);
- if(!last)return e.g.key==='cartpole'?lastAction:a.indexOf('NOOP');
+ if(!last)return e.g.key==='cartpole'?(manual.at(-1)??lastAction):a.indexOf('NOOP');
  if(last.key==='ID'||last.key==='X'||e.g.labels)return last.idx;
  if(e.g.id==='ALE/VideoCheckers-v5'&&last.idx<0){
   const x=list.findLast(k=>k.key==='A'||k.key==='D'),y=list.findLast(k=>k.key==='W'||k.key==='S');

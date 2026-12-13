@@ -45,10 +45,13 @@ function connections(g){
 }
 $('engine').onclick=()=>connections();
 function help(){
- const g=current(),rows=[...episode.bindings.map(([key,label,id])=>[key,label+(id>=0?' · '+id:'')]),['Enter','Play or pause'],['Esc / P','Pause'],['R','Restart'],['.','Advance one step'],['F','Fullscreen'],['←  →','Scrub a paused replay'],['/','Find a game']];
- let body='<p><strong>'+esc(g.name)+'</strong> '+esc(g.rule||controlHint(episode))+'</p>'+rows.map(([key,label])=>'<div class="row"><kbd>'+key+'</kbd><span class="space"></span>'+label+'</div>').join('')+'<p>Arrow keys mirror WASD. Choose Step mode to advance one transition per press.</p>';
+ const g=current(),transport=!replaying&&stepMode?'Advance one step':'Play or pause';
+ const rows=[...episode.bindings.map(([key,label,id])=>[key,label+(id>=0?' · '+id:'')]),['Enter / P',transport],['Esc','Pause'],['R','Restart'],['.',replaying?'Advance one frame':stepMode?'Advance one step':'Switch to Step mode and advance once'],['F','Fullscreen'],['←  →','Scrub a replay'],['/','Find a game']];
+ let body='<p><strong>'+esc(g.name)+'</strong> '+esc(g.rule||controlHint(episode))+'</p>'+rows.map(([key,label])=>'<div class="row"><kbd>'+key+'</kbd><span class="space"></span>'+label+'</div>').join('');
+ body+='<p><strong>Step mode</strong> waits for your next action. Press a key or tap a control once per step. Arrow keys mirror WASD. '+(g.key==='cartpole'?'Next step repeats your last push, starting with right.':episode.actions.includes('NOOP')?'Next step sends a neutral action when no key is held.':'Choose an action for each step.')+'</p>';
+ body+='<p><strong>Real-time RL</strong> keeps advancing between presses. Choose a speed, then press Play or a game key. Hold a key to repeat it.</p>';
  body+='<p>Number keys select action IDs 0–9. Hold Shift to select 10–19. In Step mode, this sends a combined action in one press.</p>';
- body+='<p>Click the game or the keyboard beside the speed control to focus game input. It shows the last game key received. Quick taps are queued in order. Hold a key to keep sending it. Pausing clears pending commands.</p>';
+ body+='<p>Click the game or the keyboard indicator to focus game input. It shows the last key received. Quick taps are queued in order. Pausing clears pending commands.</p>';
  if(!isClassic())body+='<p>'+(episode.actions.includes('NOOP')?'Press X for a neutral step.':'This game has no neutral step.')+(g.suite==='procgen'?' Procgen labels its six special commands D, A, W, S, Q and E. Those are action names. Use the number shortcuts for IDs 9–14.':'')+'</p>';
  body+='<button class="outline" id="allKeys">All '+episode.actions.length+' action IDs and effects</button>';
  body+='<details><summary>Environment fidelity and sources</summary><p>Browser mode uses original drawings and the base task equations. Agent view shows the observation vector. Browser seeds differ from NumPy. LunarLander uses a Planck approximation of Gym v2. The connected Gymnasium version uses v3. Imported lander scenes without terrain show only the nominal pad.</p><p><a target="_blank" href="https://arxiv.org/html/2506.00592v1#S5.SS1">Tang et al. §5.1</a> lists the four tasks. Their continual observation offsets are off here. See <a target="_blank" href="https://gymnasium.farama.org/environments/classic_control/">Gymnasium</a> and <a target="_blank" href="https://github.com/openai/gym/blob/0.26.2/gym/envs/box2d/lunar_lander.py">Gym v2 lander</a>.</p><p>Pixel observations come from the selected environment. No training wrappers are assumed. Procgen uses Easy. Atari uses ALE v5 defaults. MinAtar uses 0.1 sticky actions.</p></details>';
@@ -125,7 +128,7 @@ function show(){
  e.bindings=bindings(e);
  $('title').textContent=g.name;$('version').textContent=e.id;$('goal').textContent=controlHint(e);
  $('liveTab').classList.toggle('active',!replaying);$('replayTab').classList.toggle('active',replaying);
- $('timeline').hidden=!replaying;$('seek').max=e.frames.length-1;$('mode').hidden=replaying;$('single').hidden=replaying;
+ $('timeline').hidden=!replaying;$('seek').max=e.frames.length-1;$('playMode').hidden=replaying;
  $('watch').innerHTML=icon(replaying?'pad':'replay')+(replaying?'Back to play':'Replay');
  $('controls').replaceChildren();
  $('toolbar').classList.toggle('extraKeys',!replaying&&(e.bindings.length>5||e.bindings.reduce((n,b)=>n+b[1].length,0)>35));
@@ -144,18 +147,23 @@ function show(){
 }
 function render(){
  const e=episode,g=e.g,t=e.t,f=frame(),last=e.frames.length-1,done=replaying?t===last:end(f)||e.full;
- $('status').textContent=replaying?(running?'Replaying':done?'Replay ended':'Replay'):done?'Finished':running?'Playing':stepMode?'Step mode':t?'Paused':'Ready';
+ const stepping=!replaying&&stepMode;
+ $('status').textContent=replaying?(running?'Replaying':done?'Replay ended':'Replay'):done?'Finished':running?'Playing':stepping?'1 press = 1 step':t?'Paused':'Ready';
  $('badge').dataset.on=running;
  $('step').innerHTML=t+(replaying?'<small>/ '+last+'</small>':g.cap?'<small>/ '+g.cap+'</small>':'');
  $('score').textContent=fmt(f.total);$('reward').textContent=fmt(f.reward);
- const label=running?'Pause':done?'Restart':replaying?'Play':t?'Resume':'Play';
- if($('play').textContent!==label)$('play').innerHTML=icon(running?'pause':done?'reset':'play',15)+label;
+ const label=running?'Pause':done?'Restart':stepping?'Next step':replaying?'Play':t?'Resume':'Play';
+ if($('play').textContent!==label)$('play').innerHTML=icon(running?'pause':done?'reset':stepping?'step':'play',15)+label;
+ $('play').title=stepping&&!done?(g.key==='cartpole'?'Repeat the last push (initially right)':e.actions.includes('NOOP')?'Advance with no input':'Choose a game action to advance'):label;
+ $('single').hidden=replaying||stepMode;
+ $('speed').parentElement.hidden=stepping;
  $('play').disabled=busy;$('single').disabled=busy||!!done;$('save').disabled=last===0;$('watch').disabled=!replaying&&!last;
  $('mode').setAttribute('aria-pressed',stepMode);
+ $('realtime').setAttribute('aria-pressed',!stepMode);
  const pacing=Number((e.fps*+$('speed').value).toFixed(2));
  const kind=g.labels?(f.renderPng?' · Gymnasium render':' · Diagram'):'';
- const rate=stepMode&&!replaying?'1 step per press':'Target '+pacing+(pacing===1?' step/s':' steps/s');
- $('details').textContent=(replaying?(e.origin||e.source)+' replay':e.source)+kind+' · '+rate+' · '+e.actions.length+' actions'+(e.estimated?' · Approximate':g.key==='lander'&&!f.scene&&!f.renderPng?' · Pad only':'')+(e.difficulty?' · '+e.difficulty:'');
+ const rate=stepping?'':' · Target '+pacing+(pacing===1?' step/s':' steps/s');
+ $('details').textContent=(replaying?(e.origin||e.source)+' replay':e.source)+kind+rate+' · '+e.actions.length+' actions'+(e.estimated?' · Approximate':g.key==='lander'&&!f.scene&&!f.renderPng?' · Pad only':'')+(e.difficulty?' · '+e.difficulty:'');
  $('last').innerHTML=(f.appliedAction!=null?'Requested ':'Action ')+'<b>'+(t?f.action+' · '+esc(actionName(e,f.action)):'—')+'</b>'+(f.appliedAction!=null?' · Applied <b class="'+(f.appliedAction!==f.action?'repeat':'')+'">'+f.appliedAction+' · '+esc(actionName(e,f.appliedAction))+'</b>':'');
  if(replaying){$('seek').value=t;$('time').textContent=t+' / '+last;$('back').disabled=t===0;$('next').disabled=t===last}
  if(!vector){if(g.labels)art.draw($('scene'),g,f);else raster($('scene'),f.obs)}

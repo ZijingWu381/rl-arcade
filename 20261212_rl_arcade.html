@@ -18,14 +18,14 @@ main{max-width:1230px;margin:auto;padding:clamp(22px,3.8vh,44px) clamp(22px,3.5v
 #deck{overflow:hidden;position:relative;border-radius:15px;border:1px solid #313340;background:#1a1b25;box-shadow:0 6px 20px #0001}#stage{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:480/216;background:#0b0c12;overflow:hidden}#scene{display:block;width:100%;height:100%;image-rendering:pixelated;object-fit:contain}#stage.pixels{aspect-ratio:auto;height:clamp(350px,56vh,700px)}#stage.pixels canvas{max-width:100%;width:auto;max-height:100%}
 #badge,#screenOpts{position:absolute;top:16px;gap:8px;color:#fff;font-size:13px;font-weight:600}#badge,#screenOpts button{height:32px;padding:0 11px;background:rgba(18,26,48,.78);border-radius:7px;box-shadow:0 1px 2px #0001}#badge{left:16px;pointer-events:none}#badge b{background:#f1cf74;border-radius:50%;width:7px;height:7px}#badge[data-on=true] b{background:var(--mint)}#screenOpts{right:16px}#screenOpts button:hover{background:#27263b}#screenOpts #expand{padding:0;width:32px}#screenOpts svg{width:16px}#finish{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;background:#121624ee;padding:18px 26px;border-radius:14px;pointer-events:none;white-space:nowrap}#finish strong{display:block;font-size:24px}#finish span{color:var(--muted);font-size:13px}
 #toolbar{padding:14px 18px;min-height:70px;gap:7px}#play{margin-right:4px}#toolbar .tool{color:#c9cad8}#controls{gap:10px;flex-wrap:wrap;justify-content:center}#controls button{font-size:13px;color:#cbccda;gap:6px;padding:3px 4px;user-select:none;-webkit-user-select:none;touch-action:none}#controls button.held kbd,#controls button:active kbd{background:var(--lilac);border-color:#9482ee;color:#161121}#save{margin-left:9px}#save:before{position:absolute}#speed,.speed{cursor:pointer}#speed{appearance:none;-webkit-appearance:none;padding:5px 21px 5px 10px;outline-offset:-1px;border-radius:6px;font-weight:600;text-align:right}#speed:hover{background:#ffffff0d}.speed{position:relative}.speed i{pointer-events:none;position:absolute;right:3px;color:#aaaabd}.speed svg{width:14px}option{background:var(--pane)}
-#sub{margin:12px 1px 24px;gap:15px;color:var(--muted);font-size:13px}#sub button{font-size:13px;color:#c2c3d2;padding:4px}#sub button svg{width:16px}#mode b{background:#424452;border-radius:12px;width:27px;height:16px;position:relative}#mode b:after{content:"";width:12px;height:12px;background:white;border-radius:50%;position:absolute;left:2px;top:2px}#mode[aria-pressed=true] b{background:#8d77ec}#mode[aria-pressed=true] b:after{left:13px}#details{line-height:1.5}#timeline{gap:12px;background:#15151e;padding:12px 18px 10px}#seek{flex:1;accent-color:var(--lilac);cursor:pointer}#time{font:12px var(--mono);white-space:nowrap}
+#sub{margin:12px 1px 24px;gap:15px;color:var(--muted);font-size:13px}#sub button{font-size:13px;color:#c2c3d2;padding:4px}#sub button svg{width:16px}#details{line-height:1.5}#timeline{gap:12px;background:#15151e;padding:12px 18px 10px}#seek{flex:1;accent-color:var(--lilac);cursor:pointer}#time{font:12px var(--mono);white-space:nowrap}
 #deck:fullscreen,#deck.full{display:flex;flex-direction:column;border:0;border-radius:0}#deck.full{position:fixed;inset:0;z-index:22}#deck:fullscreen #stage,#deck.full #stage{height:auto;min-height:0;flex:1}#deck:fullscreen #scene,#deck.full #scene{position:absolute}
 #signals,#agentOnly{display:grid;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));gap:12px;margin-top:14px}#agentOnly{margin:0;width:88%;grid-template-columns:repeat(var(--cols,4),minmax(0,1fr));color:white;gap:22px}#agentOnly>div{min-width:0}#agentOnly strong{font:clamp(12px,1.45vw,22px) var(--mono);display:block;margin:6px 0}#agentOnly small{color:var(--muted)}#agentOnly .track{height:5px;background:#2c2d44;position:relative}#agentOnly .track span{position:absolute;height:100%}#last{font-size:13px;color:#b9bbcf}#last b{color:var(--lilac)}.signal{background:var(--pane);border:1px solid var(--edge);border-radius:10px;padding:13px 15px;min-width:0}.signal small{display:flex;align-items:center;gap:7px;color:#b6b9cc;font-size:13px}.signal small:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--color)}.signal strong{font:500 18px var(--mono);letter-spacing:-.045em;display:block;margin:7px 0 0}.signal canvas{width:100%;height:36px;display:block;margin-top:2px}.signal .unit{font:12px Space;color:var(--muted);margin-left:6px}.channels{display:flex;gap:9px;flex-wrap:wrap}.channels button{padding:6px 10px;color:var(--muted);border:1px solid #414250}.channels .active{background:#38334e;color:white}.channels b{display:inline-block;width:10px;height:10px}
 dialog{background:#1b1c26;color:var(--text);border:1px solid #38394a;border-radius:15px;width:min(520px,94vw);max-height:86dvh;padding:20px 23px 24px;box-shadow:0 20px 80px #0007}dialog::backdrop,#shade{background:#070811b8;backdrop-filter:blur(5px)}dialog h2{font-size:22px}dialog p,dialog li,#games p{color:#bbbdd0;line-height:1.55;font-size:14px;margin:12px 0}dialog .row{margin:7px 0}dialog .row:first-child{margin-top:0}dialog strong{color:#fafaff}dialog .entry,dialog .reprow{width:100%;text-align:left;justify-content:flex-start;white-space:normal;min-height:48px;padding:8px 0;border-bottom:1px solid var(--edge);border-radius:0;gap:10px}.entry small,.reprow small{font-size:12px;color:var(--muted);display:block}.reprow button:first-child{flex:1;text-align:left;justify-content:flex-start;white-space:normal;overflow-wrap:anywhere}.reprow button{padding:6px}dialog summary{cursor:pointer;color:#c7b9ff;margin:14px 0 0}code,pre{font:12px/1.6 var(--mono);overflow-wrap:anywhere;color:#d1cee2}pre{background:#101119;border-radius:8px;padding:12px;white-space:pre-wrap}#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#353249;color:white;padding:11px 20px;max-width:95%;font-size:14px;box-shadow:0 4px 15px #0003;border:1px solid #59536d;border-radius:10px;z-index:90;overflow-wrap:anywhere}#games p{padding:0 12px}#shade{position:fixed;inset:0;z-index:7}
 [hidden],.mobile{display:none!important}
 @media(max-width:1100px){:root{--side:210px}.brand{padding:0 18px}.game{padding-left:15px}.suite{padding:0 5px;gap:7px}main,header{padding-inline:24px}#controls{gap:5px}#toolbar{padding:12px;gap:4px}#stats{gap:16px}.signal{padding:10px}#details{font-size:12px}.primary{min-width:88px}.signal strong{font-size:16px}.signal .unit{display:none}}
 @media(max-width:940px){aside{transform:translateX(-101%);width:260px}.mobile{display:flex!important}aside.open{transform:none}.brand .plain{margin-left:auto}#shell{margin-left:0}header{height:60px;gap:11px}#sub{margin-bottom:14px}main{padding-top:22px}}
-@media(max-width:730px){.wide{display:none}#heading{flex-wrap:wrap;gap:10px;margin-bottom:12px}#goal{margin-top:4px}#stats{gap:20px}#stats div{display:flex;align-items:baseline;gap:6px}#stats strong{font-size:17px}#stats small{font-size:12px}#toolbar{flex-wrap:wrap;justify-content:center}#controls{order:6;width:100%;padding-top:6px;border-top:1px solid var(--edge);margin-top:5px;gap:8px}#controls:empty{display:none}#controls button{padding:4px;min-height:38px}#controls kbd{height:30px}#details{flex:1}#sub{gap:6px;flex-wrap:wrap}#sub .space{display:none}#signals,#agentOnly{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#agentOnly{padding:42px 0 8px}#agentOnly strong{margin:1px 0}#agentOnly .track{display:none}#stage:has(#agentOnly:not([hidden])){aspect-ratio:auto;min-height:235px}#badge,#screenOpts{top:8px;font-size:11px}#badge{left:8px}#screenOpts{right:8px;gap:4px}#badge,#screenOpts button{height:26px;padding:0 7px}#screenOpts #expand{width:26px}#stage.pixels{height:clamp(300px,55vh,430px);padding-top:40px}#stage.pixels #screenOpts{top:5px}#last{font-size:12px}.row{gap:7px}#shape{font-size:11px}#finish strong{font-size:20px}#finish{padding:10px 14px}#sub #mode i{display:none}#import{padding:0 9px}main,header{padding-inline:14px}.tab{font-size:14px;margin:0;gap:5px}header{gap:7px}.tab small{display:none}}
+@media(max-width:730px){.wide{display:none}#heading{flex-wrap:wrap;gap:10px;margin-bottom:12px}#goal{margin-top:4px}#stats{gap:20px}#stats div{display:flex;align-items:baseline;gap:6px}#stats strong{font-size:17px}#stats small{font-size:12px}#toolbar{flex-wrap:wrap;justify-content:center}#controls{order:6;width:100%;padding-top:6px;border-top:1px solid var(--edge);margin-top:5px;gap:8px}#controls:empty{display:none}#controls button{padding:4px;min-height:38px}#controls kbd{height:30px}#details{flex:1}#sub{gap:6px;flex-wrap:wrap}#sub .space{display:none}#signals,#agentOnly{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#agentOnly{padding:42px 0 8px}#agentOnly strong{margin:1px 0}#agentOnly .track{display:none}#stage:has(#agentOnly:not([hidden])){aspect-ratio:auto;min-height:235px}#badge,#screenOpts{top:8px;font-size:11px}#badge{left:8px}#screenOpts{right:8px;gap:4px}#badge,#screenOpts button{height:26px;padding:0 7px}#screenOpts #expand{width:26px}#stage.pixels{height:clamp(300px,55vh,430px);padding-top:40px}#stage.pixels #screenOpts{top:5px}#last{font-size:12px}.row{gap:7px}#shape{font-size:11px}#finish strong{font-size:20px}#finish{padding:10px 14px}#import{padding:0 9px}main,header{padding-inline:14px}.tab{font-size:14px;margin:0;gap:5px}header{gap:7px}.tab small{display:none}}
 @media(max-width:510px){.tab>i,#import i,#view span{display:none}header{gap:4px}#keys{width:28px}#keys svg{width:19px}#toolbar{padding:8px}#play{padding:0 11px}#stats{gap:15px}#stats div{font-size:12px}#sub #details{flex-basis:100%;order:3}#watch{margin-left:auto}#scene{object-fit:contain}#toolbar .tool{width:31px}#speed{padding-left:4px}.readouts .row{flex-wrap:wrap}.signal small{font-size:12px}.primary{min-width:76px}#save{margin-left:2px}#deck{border-radius:10px}#goal{font-size:13px}.version{font-size:11px}.signal canvas{height:29px}}
 .suite:has(.availability){min-height:56px;align-items:center}
 .availability{display:block;font-size:12px;color:var(--muted);font-weight:500;margin-top:1px}
@@ -73,7 +73,18 @@ dialog{background:#1b1c26;color:var(--text);border:1px solid #38394a;border-radi
 .engineInfo{display:flex;flex-direction:column;gap:3px;font-size:13px}
 #sticky{color:#c6c6d7}#last .repeat{color:#ffc07b}
 #last{text-align:right;line-height:1.55}
-#toolbar{flex-wrap:wrap;position:relative}
+#toolbar{flex-wrap:wrap;position:relative;container-type:inline-size}
+#menu{width:auto;gap:5px;font-size:13px;padding-right:6px}
+#playMode{display:flex;flex:none;gap:2px;padding:3px;margin-right:5px;background:var(--bg);border:1px solid #343644;border-radius:9px}
+#playMode button{height:32px;padding:0 10px;gap:6px;font-size:13px;border-radius:6px;color:#b8bacb}
+#playMode button:hover{color:white}
+#playMode button[aria-pressed=true]{background:#362e52;color:#d1c4ff}
+#playMode svg{width:16px;height:16px}
+@container (max-width:1010px){#controls:has(button:nth-child(3)){width:100%;order:6;border-top:1px solid var(--edge);padding-top:7px}}
+@container (max-width:900px){#controls:not(:empty){width:100%;order:6;border-top:1px solid var(--edge);padding-top:7px}}
+@container (max-width:665px){#playMode{width:100%;margin:0 0 4px}#playMode button{flex:1}}
+@container (max-width:290px){#playMode button{padding:0 4px;gap:4px}}
+@media(max-width:360px){#menu span{display:none}}
 #keyFocus{gap:4px;justify-content:center;height:30px;padding:0 6px;border:1px solid var(--edge);border-radius:7px;color:var(--muted);cursor:pointer}
 #keyFocus:focus-within{color:var(--lilac);border-color:#70639e;background:#28243b}
 #gameKeys{width:34px;padding:0;outline:0;cursor:pointer;caret-color:transparent;text-align:center;font-size:12px;font-weight:600}
@@ -93,7 +104,7 @@ table.actions{font:500 13px/1.35 Space,system-ui;border-collapse:collapse;width:
 .actions td:last-child{color:var(--lilac)}
 @media(max-width:1150px){#toolbar:has(#controls button:nth-child(5)) #controls{width:100%;order:6}#sub{flex-wrap:wrap}#sub .engineInfo{max-width:54%}#sub button{gap:5px}}
 @media(max-width:880px){#sub .engineInfo{order:4;max-width:none;width:100%}#sub{gap:6px 11px}#pending{max-width:135px}#stage.classicStage{height:clamp(285px,44vh,450px)}}
-@media(max-width:730px){#stage.classicStage{height:clamp(250px,72vw,380px)}#stage.classicStage #scene{width:100%}#last{max-width:100%;text-align:left}.engineInfo{font-size:12px}#sub #mode{margin-left:auto}#sub #watch{margin-left:4px}#sub{margin-bottom:13px}#sub button{font-size:12px}#pending{order:7;text-align:center;max-width:none;width:100%;padding:2px}.actions :is(th,td){font-size:12px;padding:6px 4px}.actions td:nth-child(2){font-size:10px;max-width:22vw}dialog:has(.actions){padding:14px}}
+@media(max-width:730px){#stage.classicStage{height:clamp(250px,72vw,380px)}#stage.classicStage #scene{width:100%}#last{max-width:100%;text-align:left}.engineInfo{font-size:12px}#sub #watch{margin-left:auto}#sub{margin-bottom:13px}#sub button{font-size:12px}#pending{order:7;text-align:center;max-width:none;width:100%;padding:2px}.actions :is(th,td){font-size:12px;padding:6px 4px}.actions td:nth-child(2){font-size:10px;max-width:22vw}dialog:has(.actions){padding:14px}}
 
 </style></head>
 <body>
@@ -106,7 +117,7 @@ table.actions{font:500 13px/1.35 Space,system-ui;border-collapse:collapse;width:
 <div id="shade" hidden></div>
 <div id="shell">
  <header>
-  <button id="menu" class="plain mobile" aria-label="Open game library" data-icon="menu"></button>
+  <button id="menu" class="plain mobile" aria-label="Open game library"><i data-icon="menu"></i><span>Games</span></button>
   <button class="tab active" id="liveTab"><i data-icon="pad"></i>Play</button>
   <button class="tab" id="replayTab"><i data-icon="film"></i>Replays <small id="count" hidden></small></button>
   <span class="space"></span>
@@ -136,10 +147,14 @@ table.actions{font:500 13px/1.35 Space,system-ui;border-collapse:collapse;width:
     <button id="back" aria-label="Previous step" title="Previous step (←)" data-icon="prev"></button><input id="seek" aria-label="Replay step" type="range" min="0" max="0" value="0"><button id="next" aria-label="Next step" title="Next step (→)" data-icon="step"></button><output id="time"></output>
    </div>
    <div id="toolbar">
+    <div id="playMode" role="group" aria-label="Play mode">
+     <button id="mode" aria-pressed="true" title="Wait for an action on every step"><i data-icon="steps"></i>Step mode</button>
+     <button id="realtime" aria-pressed="false" title="Keep stepping between actions"><i data-icon="clock"></i>Real-time RL</button>
+    </div>
     <button class="primary" id="play"></button>
     <button id="reset" class="tool" aria-label="Restart" title="Restart (R)" data-icon="reset"></button>
-    <button id="single" class="tool" title="Advance one step (.)" aria-label="Advance one step" data-icon="step"></button>
-    <label class="speed"><select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><i data-icon="down"></i></label>
+    <button id="single" class="tool" title="Switch to Step mode and advance once (.)" aria-label="Switch to Step mode and advance once" data-icon="step"></button>
+    <label class="speed" hidden><select id="speed" aria-label="Playback speed"><option value=".1">0.1×</option><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select><i data-icon="down"></i></label>
     <label id="keyFocus" title="Focus game controls · shows the last game key received">
      <i data-icon="keyboard"></i>
      <input id="gameKeys" aria-label="Game keyboard controls" placeholder="Keys" type="text" inputmode="none" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" maxlength="0">
@@ -153,7 +168,6 @@ table.actions{font:500 13px/1.35 Space,system-ui;border-collapse:collapse;width:
   <div id="sub">
    <div class="engineInfo"><span id="details"></span><span id="sticky"></span></div><span class="space"></span>
    <button id="actionsButton"><i data-icon="pad"></i>Actions</button>
-   <button id="mode" aria-pressed="false"><i data-icon="steps"></i><span>Step mode</span><b></b></button>
    <button id="watch"><i data-icon="replay"></i>Replay</button>
   </div>
   <section class="readouts">
@@ -527,6 +541,7 @@ const icons={
  pause:'<path stroke-width="4" d="M8 5v14M16 5v14"/>',
  step:'<path d="m5 5 10 7L5 19zM19 5v14"/>',prev:'<path d="M19 5 9 12l10 7zM5 5v14"/>',
  steps:'<path d="M3 18h6v-6h6V6h6"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
  replay:'<path d="M3 5v5h5M3.5 10a8.7 8.7 0 1 1 2 8"/><path d="m11 9 4 3-4 3Z" fill="currentColor"/>',
  expand:'<path d="M3 9V4h6M15 4h6v5M21 15v5h-6m-6 0H3v-5"/>',
  eye:'<path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
@@ -543,10 +558,10 @@ const fmt=x=>x==null?'—':Number.isInteger(x)?String(x):x.toFixed(2);
 const colors=['#b09bff','#64dabc','#ffa875','#78bcff','#fc8db2','#ffd776','#57d1e1','#c3da69','#ff7356','#9daeff','#cb8ad6','#e9f4f9'];
 const names={classic:'Gymnasium',minatar:'MinAtar',procgen:'Procgen',atari:'Atari'};
 const standard=[
- {key:'cartpole',id:'CartPole-v1',goal:'Keep the pole upright by pushing the cart left or right.',fps:50,cap:500,labels:['Cart position','Cart velocity','Pole angle','Angular velocity'],units:['m','m/s','rad','rad/s'],ranges:[2.4,2,.21,3],actions:['LEFT','RIGHT'],controls:[['A','Left',0],['D','Right',1]],rule:'Each step earns +1. The episode ends beyond ±12° or ±2.4 m. A push continues until you switch directions.'},
- {key:'mountaincar',id:'MountainCar-v0',goal:'Build momentum to reach the flag on the right.',fps:30,cap:200,labels:['Position','Velocity'],ranges:[1.2,.07],actions:['LEFT','NOOP','RIGHT'],controls:[['A','Left',0],['S','Coast',1],['D','Right',2]],rule:'Each step costs 1. Reach x ≥ 0.5 with nonnegative velocity. Release the keys to coast.'},
+ {key:'cartpole',id:'CartPole-v1',goal:'Keep the pole upright by pushing the cart left or right.',fps:50,cap:500,labels:['Cart position','Cart velocity','Pole angle','Angular velocity'],units:['m','m/s','rad','rad/s'],ranges:[2.4,2,.21,3],actions:['LEFT','RIGHT'],controls:[['A','Left',0],['D','Right',1]],rule:'Each step earns +1. The episode ends beyond ±12° or ±2.4 m. In Real-time RL, the cart keeps pushing in the last direction.'},
+ {key:'mountaincar',id:'MountainCar-v0',goal:'Build momentum to reach the flag on the right.',fps:30,cap:200,labels:['Position','Velocity'],ranges:[1.2,.07],actions:['LEFT','NOOP','RIGHT'],controls:[['A','Left',0],['S','Coast',1],['D','Right',2]],rule:'Each step costs 1. Reach x ≥ 0.5 with nonnegative velocity. Press S to coast.'},
  {key:'acrobot',id:'Acrobot-v1',goal:'Swing the free end of the arm above the dashed line.',fps:15,cap:500,labels:['cos θ₁','sin θ₁','cos θ₂','sin θ₂','Angular speed 1','Angular speed 2'],ranges:[1,1,1,1,12.57,28.27],actions:['NEGATIVE','NOOP','POSITIVE'],controls:[['A','− Torque',0],['S','Neutral',1],['D','+ Torque',2]],rule:'Apply torque at the elbow. Each step costs 1 until the tip clears the line, when the reward is 0.'},
- {key:'lander',id:'LunarLander-v2',goal:'Touch down gently between the flags with both legs.',fps:50,cap:1000,labels:['Horizontal','Vertical','Velocity x','Velocity y','Angle','Angular velocity','Leg 1 contact','Leg 2 contact'],ranges:[1,1.5,1,1,3,3,1,1],actions:['NOOP','LEFT','MAIN','RIGHT'],controls:[['A','Left',1],['W','Main',2],['D','Right',3],['S','Coast',0]],rule:'Only one engine fires per step. A and D fire the left and right side engines. Release to coast. Fuel costs reward. A crash or exit costs 100 and coming to rest earns 100.'}
+ {key:'lander',id:'LunarLander-v2',goal:'Touch down gently between the flags with both legs.',fps:50,cap:1000,labels:['Horizontal','Vertical','Velocity x','Velocity y','Angle','Angular velocity','Leg 1 contact','Leg 2 contact'],ranges:[1,1.5,1,1,3,3,1,1],actions:['NOOP','LEFT','MAIN','RIGHT'],controls:[['A','Left',1],['W','Main',2],['D','Right',3],['S','Coast',0]],rule:'Only one engine fires per step. A and D fire the left and right side engines. Press S to coast. Fuel costs reward. A crash or exit costs 100 and coming to rest earns 100.'}
 ].map(g=>({...g,name:g.id.split('-')[0],suite:'classic',engine:g.key==='lander'?lander:classic[g.key]}));
 const mini=['asterix','breakout','freeway','seaquest','space_invaders'];
 const proc=['BigFish','BossFight','CaveFlyer','Chaser','Climber','CoinRun','Dodgeball','FruitBot','Heist','Jumper','Leaper','Maze','Miner','Ninja','Plunder','StarPilot'];
@@ -562,6 +577,8 @@ function installed(g){return !!api?.games.some(i=>g.suite===i.suite&&nativeID(g)
 const replayOnly=g=>!g.engine&&!installed(g);
 function nav(){
  const list=$('games'),query=$('filter').value.toLowerCase().trim();list.replaceChildren();
+ const total=Object.values(library).reduce((n,games)=>n+games.length,0);
+ $('filter').placeholder='Search '+total+' games';
  for(const [suite,title] of Object.entries(names)){
   const matches=library[suite].filter(g=>(g.name+' '+g.id+' '+title).toLowerCase().includes(query));if(!matches.length)continue;
   const b=document.createElement('button'),open=!!query||openGroups.has(suite);
@@ -615,7 +632,7 @@ async function discover(){
 // Frame zero is the reset observation. Frame t + 1 holds o[t + 1] and the
 // action, reward and flags of transition t. A replay never runs the simulator.
 const historyList=[];
-let live=null,episode=null,replaying=false,channel=-1,vector=false,stepMode=false,running=false,busy=false,session=null;
+let live=null,episode=null,replaying=false,channel=-1,vector=false,running=false,busy=false,session=null;
 const limit=124*1024*1024;
 const capText='The browser recording limit is 124 MiB per episode. Export this recording and restart.';
 const end=f=>f.terminated||f.truncated;
@@ -782,7 +799,7 @@ const procControls={
  leaper:{...cardinal('Hop '),hint:'Finish each hop before starting another. A diagonal input takes the horizontal direction.'},
  maze:{...cardinal('Step '),hint:'Move through the maze one cell at a time. Diagonal inputs take the horizontal direction.'},
  miner:{LEFT:'Dig left',RIGHT:'Dig right',UP:'Dig up',DOWN:'Dig down',hint:'Dig through soil and push boulders sideways. Diagonal inputs take the horizontal direction.'},
- ninja:{...runningControls,UP:'Charge jump',D:'Throw ahead',A:'Throw high',W:'Throw up',S:'Throw low',Q:'Throw ahead',E:'Throw ahead',hint:'Hold W or Space to charge, then release to jump. Throw angles are relative to your facing direction.'},
+ ninja:{...runningControls,UP:'Charge jump',D:'Throw ahead',A:'Throw high',W:'Throw up',S:'Throw low',Q:'Throw ahead',E:'Throw ahead',hint:'Repeat W or Space to charge, then press X to jump. Throw angles are relative to your facing direction.'},
  plunder:{LEFT:'Sail left',RIGHT:'Sail right',D:'Fire up',hint:'Move horizontally and fire upward at the marked targets.'},
  starpilot:{...cardinal('Fly '),D:'Fire right',A:'Fire left',W:'Fire right',S:'Fire right',Q:'Fire right',E:'Fire right',hint:'Space fires forward. J fires backward.'}
 };
@@ -900,7 +917,7 @@ function stickyNote(e){
    hint:'Position the bowler before release. After release, up and down can curve the ball.',
    sources:src('bowling','https://www.digitpress.com/library/manuals/atari2600/bowling.pdf#page=2')},
   Boxing:{...move,FIRE:'Punch',
-   hint:'Move into range. Hold Space for a combination.',
+   hint:'Move into range. Repeat Space for a combination.',
    sources:src('boxing',manual+'882')},
   Breakout:{...sideways,FIRE:'Serve',
    hint:'Press Space to serve at the start and after each lost life. Move the paddle with A and D.',
@@ -913,7 +930,7 @@ function stickyNote(e){
    hint:'Move within the lower part of the playfield and fire upward.',
    sources:src('centipede',old+'centipede.html')},
   ChopperCommand:{LEFT:'Fly left',RIGHT:'Fly right',UP:'Climb',DOWN:'Descend',FIRE:'Fire',
-   hint:'Changing horizontal direction turns the helicopter. Hold Space for continuous fire.',
+   hint:'Changing horizontal direction turns the helicopter. Repeat Space for continuous fire.',
    sources:src('chopper_command',manual+'921')},
   CrazyClimber:{...sideways,UP:'Reach up',DOWN:'Pull up',
    hint:'Alternate W then S to climb. S pulls you onto the ledge you reached.',
@@ -943,7 +960,7 @@ function stickyNote(e){
    hint:'On foot, W jumps and S crouches. In an elevator, W and S move the car.',
    sources:src('elevator_action','https://www.ataricompendium.com/archives/manuals/vcs/elevator_action.pdf#page=2')},
   Enduro:{LEFT:'Steer left',RIGHT:'Steer right',DOWN:'Brake',FIRE:'Accelerate',
-   hint:'Hold Space to accelerate. Release to coast, then use S to slow down.',
+   hint:'Press Space to accelerate, X to coast and S to slow down.',
    sources:src('enduro',label+'163')},
   Entombed:{...move,FIRE:'Edit wall',
    hint:'Press Space with a direction to add or remove a wall beside you.',
@@ -952,7 +969,7 @@ function stickyNote(e){
    hint:'Use Space in a power zone. Hold it while moving to run, or with W in a well to levitate.',
    sources:src('et',label+'157')},
   FishingDerby:{LEFT:'Hook left',RIGHT:'Hook right',UP:'Raise hook',DOWN:'Lower hook',FIRE:'Reel fast',
-   hint:'Guide the hook toward a fish. Hold Space to reel it in faster.',
+   hint:'Guide the hook toward a fish. Use Space to reel it in faster.',
    sources:src('fishing_derby',old+'fishing_derby.html')},
   FlagCapture:{...move,FIRE:'Search',
    hint:'Move to a square and press Space to reveal a clue or the flag.',
@@ -1039,7 +1056,7 @@ Object.assign(aleControls, {
   Kangaroo: {
     LEFT:'Hop left', RIGHT:'Hop right', UP:'Jump / climb', DOWN:'Duck', FIRE:'Punch',
     UPLEFT:'Leap left', UPRIGHT:'Leap right',
-    hint:'Jump diagonally to leap across a gap. Hold the diagonal for a higher leap.',
+    hint:'Jump diagonally to leap across a gap. Repeat the diagonal for a higher leap.',
     sources:['https://www.atariage.com/manual_html_page.php?SoftwareLabelID=923']
   },
   KeystoneKapers: {
@@ -1215,7 +1232,7 @@ Object.assign(aleControls,{
  Superman:{
   LEFT:'Move left',RIGHT:'Move right',UP:'Move up',DOWN:'Move down',FIRE:'X-ray view',NOOP:'Land',
   LEFTFIRE:'Look left',RIGHTFIRE:'Look right',UPFIRE:'Look up',DOWNFIRE:'Look down',
-  hint:'Release movement to land. Hold the button with a direction to look into an adjacent area.',
+  hint:'Press X to land. Hold the button with a direction to look into an adjacent area.',
   sources:['https://atariage.com/manual_html_page.php?SoftwareID=1380']
  },
  Surround:{
@@ -1366,7 +1383,7 @@ function inputFor(e,key){
 }
 function resolveAction(pressed=null){
  const e=episode,a=e.actions,list=[...held.values()],last=list.at(-1);
- if(!last)return e.g.key==='cartpole'?lastAction:a.indexOf('NOOP');
+ if(!last)return e.g.key==='cartpole'?(manual.at(-1)??lastAction):a.indexOf('NOOP');
  if(last.key==='ID'||last.key==='X'||e.g.labels)return last.idx;
  if(e.g.id==='ALE/VideoCheckers-v5'&&last.idx<0){
   const x=list.findLast(k=>k.key==='A'||k.key==='D'),y=list.findLast(k=>k.key==='W'||k.key==='S');
@@ -1455,10 +1472,13 @@ function connections(g){
 }
 $('engine').onclick=()=>connections();
 function help(){
- const g=current(),rows=[...episode.bindings.map(([key,label,id])=>[key,label+(id>=0?' · '+id:'')]),['Enter','Play or pause'],['Esc / P','Pause'],['R','Restart'],['.','Advance one step'],['F','Fullscreen'],['←  →','Scrub a paused replay'],['/','Find a game']];
- let body='<p><strong>'+esc(g.name)+'</strong> '+esc(g.rule||controlHint(episode))+'</p>'+rows.map(([key,label])=>'<div class="row"><kbd>'+key+'</kbd><span class="space"></span>'+label+'</div>').join('')+'<p>Arrow keys mirror WASD. Choose Step mode to advance one transition per press.</p>';
+ const g=current(),transport=!replaying&&stepMode?'Advance one step':'Play or pause';
+ const rows=[...episode.bindings.map(([key,label,id])=>[key,label+(id>=0?' · '+id:'')]),['Enter / P',transport],['Esc','Pause'],['R','Restart'],['.',replaying?'Advance one frame':stepMode?'Advance one step':'Switch to Step mode and advance once'],['F','Fullscreen'],['←  →','Scrub a replay'],['/','Find a game']];
+ let body='<p><strong>'+esc(g.name)+'</strong> '+esc(g.rule||controlHint(episode))+'</p>'+rows.map(([key,label])=>'<div class="row"><kbd>'+key+'</kbd><span class="space"></span>'+label+'</div>').join('');
+ body+='<p><strong>Step mode</strong> waits for your next action. Press a key or tap a control once per step. Arrow keys mirror WASD. '+(g.key==='cartpole'?'Next step repeats your last push, starting with right.':episode.actions.includes('NOOP')?'Next step sends a neutral action when no key is held.':'Choose an action for each step.')+'</p>';
+ body+='<p><strong>Real-time RL</strong> keeps advancing between presses. Choose a speed, then press Play or a game key. Hold a key to repeat it.</p>';
  body+='<p>Number keys select action IDs 0–9. Hold Shift to select 10–19. In Step mode, this sends a combined action in one press.</p>';
- body+='<p>Click the game or the keyboard beside the speed control to focus game input. It shows the last game key received. Quick taps are queued in order. Hold a key to keep sending it. Pausing clears pending commands.</p>';
+ body+='<p>Click the game or the keyboard indicator to focus game input. It shows the last key received. Quick taps are queued in order. Pausing clears pending commands.</p>';
  if(!isClassic())body+='<p>'+(episode.actions.includes('NOOP')?'Press X for a neutral step.':'This game has no neutral step.')+(g.suite==='procgen'?' Procgen labels its six special commands D, A, W, S, Q and E. Those are action names. Use the number shortcuts for IDs 9–14.':'')+'</p>';
  body+='<button class="outline" id="allKeys">All '+episode.actions.length+' action IDs and effects</button>';
  body+='<details><summary>Environment fidelity and sources</summary><p>Browser mode uses original drawings and the base task equations. Agent view shows the observation vector. Browser seeds differ from NumPy. LunarLander uses a Planck approximation of Gym v2. The connected Gymnasium version uses v3. Imported lander scenes without terrain show only the nominal pad.</p><p><a target="_blank" href="https://arxiv.org/html/2506.00592v1#S5.SS1">Tang et al. §5.1</a> lists the four tasks. Their continual observation offsets are off here. See <a target="_blank" href="https://gymnasium.farama.org/environments/classic_control/">Gymnasium</a> and <a target="_blank" href="https://github.com/openai/gym/blob/0.26.2/gym/envs/box2d/lunar_lander.py">Gym v2 lander</a>.</p><p>Pixel observations come from the selected environment. No training wrappers are assumed. Procgen uses Easy. Atari uses ALE v5 defaults. MinAtar uses 0.1 sticky actions.</p></details>';
@@ -1535,7 +1555,7 @@ function show(){
  e.bindings=bindings(e);
  $('title').textContent=g.name;$('version').textContent=e.id;$('goal').textContent=controlHint(e);
  $('liveTab').classList.toggle('active',!replaying);$('replayTab').classList.toggle('active',replaying);
- $('timeline').hidden=!replaying;$('seek').max=e.frames.length-1;$('mode').hidden=replaying;$('single').hidden=replaying;
+ $('timeline').hidden=!replaying;$('seek').max=e.frames.length-1;$('playMode').hidden=replaying;
  $('watch').innerHTML=icon(replaying?'pad':'replay')+(replaying?'Back to play':'Replay');
  $('controls').replaceChildren();
  $('toolbar').classList.toggle('extraKeys',!replaying&&(e.bindings.length>5||e.bindings.reduce((n,b)=>n+b[1].length,0)>35));
@@ -1554,18 +1574,23 @@ function show(){
 }
 function render(){
  const e=episode,g=e.g,t=e.t,f=frame(),last=e.frames.length-1,done=replaying?t===last:end(f)||e.full;
- $('status').textContent=replaying?(running?'Replaying':done?'Replay ended':'Replay'):done?'Finished':running?'Playing':stepMode?'Step mode':t?'Paused':'Ready';
+ const stepping=!replaying&&stepMode;
+ $('status').textContent=replaying?(running?'Replaying':done?'Replay ended':'Replay'):done?'Finished':running?'Playing':stepping?'1 press = 1 step':t?'Paused':'Ready';
  $('badge').dataset.on=running;
  $('step').innerHTML=t+(replaying?'<small>/ '+last+'</small>':g.cap?'<small>/ '+g.cap+'</small>':'');
  $('score').textContent=fmt(f.total);$('reward').textContent=fmt(f.reward);
- const label=running?'Pause':done?'Restart':replaying?'Play':t?'Resume':'Play';
- if($('play').textContent!==label)$('play').innerHTML=icon(running?'pause':done?'reset':'play',15)+label;
+ const label=running?'Pause':done?'Restart':stepping?'Next step':replaying?'Play':t?'Resume':'Play';
+ if($('play').textContent!==label)$('play').innerHTML=icon(running?'pause':done?'reset':stepping?'step':'play',15)+label;
+ $('play').title=stepping&&!done?(g.key==='cartpole'?'Repeat the last push (initially right)':e.actions.includes('NOOP')?'Advance with no input':'Choose a game action to advance'):label;
+ $('single').hidden=replaying||stepMode;
+ $('speed').parentElement.hidden=stepping;
  $('play').disabled=busy;$('single').disabled=busy||!!done;$('save').disabled=last===0;$('watch').disabled=!replaying&&!last;
  $('mode').setAttribute('aria-pressed',stepMode);
+ $('realtime').setAttribute('aria-pressed',!stepMode);
  const pacing=Number((e.fps*+$('speed').value).toFixed(2));
  const kind=g.labels?(f.renderPng?' · Gymnasium render':' · Diagram'):'';
- const rate=stepMode&&!replaying?'1 step per press':'Target '+pacing+(pacing===1?' step/s':' steps/s');
- $('details').textContent=(replaying?(e.origin||e.source)+' replay':e.source)+kind+' · '+rate+' · '+e.actions.length+' actions'+(e.estimated?' · Approximate':g.key==='lander'&&!f.scene&&!f.renderPng?' · Pad only':'')+(e.difficulty?' · '+e.difficulty:'');
+ const rate=stepping?'':' · Target '+pacing+(pacing===1?' step/s':' steps/s');
+ $('details').textContent=(replaying?(e.origin||e.source)+' replay':e.source)+kind+rate+' · '+e.actions.length+' actions'+(e.estimated?' · Approximate':g.key==='lander'&&!f.scene&&!f.renderPng?' · Pad only':'')+(e.difficulty?' · '+e.difficulty:'');
  $('last').innerHTML=(f.appliedAction!=null?'Requested ':'Action ')+'<b>'+(t?f.action+' · '+esc(actionName(e,f.action)):'—')+'</b>'+(f.appliedAction!=null?' · Applied <b class="'+(f.appliedAction!==f.action?'repeat':'')+'">'+f.appliedAction+' · '+esc(actionName(e,f.appliedAction))+'</b>':'');
  if(replaying){$('seek').value=t;$('time').textContent=t+' / '+last;$('back').disabled=t===0;$('next').disabled=t===last}
  if(!vector){if(g.labels)art.draw($('scene'),g,f);else raster($('scene'),f.obs)}
@@ -1580,7 +1605,7 @@ function render(){
 const held=new Map();
 let lastAction=1,timer=null,inflight=false,nextTick=0,waiting=null,inTransit=null;
 const speeds=new Map(),manual=[],opening=[],taps=[];
-let resumeAfterStep=false,preferredStepMode=false;
+let resumeAfterStep=false,preferredStepMode=true,stepMode=preferredStepMode;
 // Some browsers with shortcut extensions consume single letters on buttons
 // and canvases. Use an actual input for game focus, without accepting text.
 const gameKeys=$('gameKeys');
@@ -1703,16 +1728,15 @@ async function advance(a){
   inflight=false;inTransit=null;
   if(waiting){const next=waiting;waiting=null;begin(next)}
   else if(manual.length&&stepMode&&!replaying)advance(manual.shift());
-  else if(resumeAfterStep&&!running&&!replaying&&!end(frame())){resumeAfterStep=false;setTimeout(start,0)}
+  else if(resumeAfterStep&&!running&&!replaying&&!stepMode&&!end(frame())){resumeAfterStep=false;timer=setTimeout(start,0)}
  }
 }
+// Only real-time RL and replay advance on a clock.
 function start(){
- if(busy||running)return;
+ if(busy||running||(!replaying&&stepMode))return;
  focusGame();
  if(inflight){resumeAfterStep=true;return}
  if(replaying&&episode.t===episode.frames.length-1)episode.t=0;
- if(!replaying&&(end(frame())||episode.full)){begin(current());return}
- if(!replaying)preferredStepMode=stepMode=false;
  running=true;nextTick=performance.now();tick()
 }
 function tick(){
@@ -1727,14 +1751,29 @@ function tick(){
   advance(a).then(schedule)
  }
 }
-function toggle(){if(running)pause();else start()}
+function toggle(){
+ if(busy)return;
+ if(running)return pause();
+ if(!replaying&&(end(frame())||episode.full))return restart();
+ if(!replaying&&stepMode)return single();
+ start()
+}
+function setStepMode(on){
+ if(replaying||busy||stepMode===on)return;
+ preferredStepMode=stepMode=on;pause();focusGame()
+}
 function single(){
  if(replaying)return seek(episode.t+1);
- const a=resolveAction();if(!stepMode)pause();preferredStepMode=stepMode=true;manualStep(a)
+ if(busy||end(frame())||episode.full)return;
+ const a=resolveAction();
+ setStepMode(true);
+ if(a<0)return toast('Choose an action. This game has no neutral step.');
+ manualStep(a)
 }
 function restart(){if(replaying)seek(0);else begin(current())}
 $('play').onclick=toggle;$('reset').onclick=restart;$('single').onclick=single;
-$('mode').onclick=()=>{pause();preferredStepMode=stepMode=!stepMode;render()};
+$('mode').onclick=()=>setStepMode(true);
+$('realtime').onclick=()=>setStepMode(false);
 async function expand(){
  const deck=$('deck');
  if(document.fullscreenElement)await document.exitFullscreen();
@@ -1764,7 +1803,10 @@ window.addEventListener('keydown',ev=>{
  if(k==='KeyR'||k==='KeyP'||k==='KeyF'||k==='Period'){
   ev.preventDefault();if(!ev.repeat)({KeyR:restart,KeyP:toggle,KeyF:expand,Period:single})[k]();return
  }
- if((k==='Enter'||k==='Space')&&ev.target.matches('button:focus-visible,a[href]:focus-visible'))return;
+ if((k==='Enter'||k==='Space')&&ev.target.matches('button:focus-visible,a[href]:focus-visible')){
+  if(ev.repeat)ev.preventDefault();
+  return
+ }
  if(k==='Enter'||k==='Space'&&(replaying||isClassic()&&current().key!=='lander')){ev.preventDefault();if(!ev.repeat)toggle();return}
  if(replaying){if(['ArrowLeft','ArrowRight'].includes(k)){ev.preventDefault();seek(episode.t+(k==='ArrowLeft'?-1:1))}return}
  if(!ev.repeat&&(codeMap[k]||/^Digit[0-9]$/.test(k))){

@@ -13,6 +13,7 @@ const icons={
  pause:'<path stroke-width="4" d="M8 5v14M16 5v14"/>',
  step:'<path d="m5 5 10 7L5 19zM19 5v14"/>',prev:'<path d="M19 5 9 12l10 7zM5 5v14"/>',
  steps:'<path d="M3 18h6v-6h6V6h6"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',
  replay:'<path d="M3 5v5h5M3.5 10a8.7 8.7 0 1 1 2 8"/><path d="m11 9 4 3-4 3Z" fill="currentColor"/>',
  expand:'<path d="M3 9V4h6M15 4h6v5M21 15v5h-6m-6 0H3v-5"/>',
  eye:'<path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/>',
@@ -29,10 +30,10 @@ const fmt=x=>x==null?'—':Number.isInteger(x)?String(x):x.toFixed(2);
 const colors=['#b09bff','#64dabc','#ffa875','#78bcff','#fc8db2','#ffd776','#57d1e1','#c3da69','#ff7356','#9daeff','#cb8ad6','#e9f4f9'];
 const names={classic:'Gymnasium',minatar:'MinAtar',procgen:'Procgen',atari:'Atari'};
 const standard=[
- {key:'cartpole',id:'CartPole-v1',goal:'Keep the pole upright by pushing the cart left or right.',fps:50,cap:500,labels:['Cart position','Cart velocity','Pole angle','Angular velocity'],units:['m','m/s','rad','rad/s'],ranges:[2.4,2,.21,3],actions:['LEFT','RIGHT'],controls:[['A','Left',0],['D','Right',1]],rule:'Each step earns +1. The episode ends beyond ±12° or ±2.4 m. A push continues until you switch directions.'},
- {key:'mountaincar',id:'MountainCar-v0',goal:'Build momentum to reach the flag on the right.',fps:30,cap:200,labels:['Position','Velocity'],ranges:[1.2,.07],actions:['LEFT','NOOP','RIGHT'],controls:[['A','Left',0],['S','Coast',1],['D','Right',2]],rule:'Each step costs 1. Reach x ≥ 0.5 with nonnegative velocity. Release the keys to coast.'},
+ {key:'cartpole',id:'CartPole-v1',goal:'Keep the pole upright by pushing the cart left or right.',fps:50,cap:500,labels:['Cart position','Cart velocity','Pole angle','Angular velocity'],units:['m','m/s','rad','rad/s'],ranges:[2.4,2,.21,3],actions:['LEFT','RIGHT'],controls:[['A','Left',0],['D','Right',1]],rule:'Each step earns +1. The episode ends beyond ±12° or ±2.4 m. In Real-time RL, the cart keeps pushing in the last direction.'},
+ {key:'mountaincar',id:'MountainCar-v0',goal:'Build momentum to reach the flag on the right.',fps:30,cap:200,labels:['Position','Velocity'],ranges:[1.2,.07],actions:['LEFT','NOOP','RIGHT'],controls:[['A','Left',0],['S','Coast',1],['D','Right',2]],rule:'Each step costs 1. Reach x ≥ 0.5 with nonnegative velocity. Press S to coast.'},
  {key:'acrobot',id:'Acrobot-v1',goal:'Swing the free end of the arm above the dashed line.',fps:15,cap:500,labels:['cos θ₁','sin θ₁','cos θ₂','sin θ₂','Angular speed 1','Angular speed 2'],ranges:[1,1,1,1,12.57,28.27],actions:['NEGATIVE','NOOP','POSITIVE'],controls:[['A','− Torque',0],['S','Neutral',1],['D','+ Torque',2]],rule:'Apply torque at the elbow. Each step costs 1 until the tip clears the line, when the reward is 0.'},
- {key:'lander',id:'LunarLander-v2',goal:'Touch down gently between the flags with both legs.',fps:50,cap:1000,labels:['Horizontal','Vertical','Velocity x','Velocity y','Angle','Angular velocity','Leg 1 contact','Leg 2 contact'],ranges:[1,1.5,1,1,3,3,1,1],actions:['NOOP','LEFT','MAIN','RIGHT'],controls:[['A','Left',1],['W','Main',2],['D','Right',3],['S','Coast',0]],rule:'Only one engine fires per step. A and D fire the left and right side engines. Release to coast. Fuel costs reward. A crash or exit costs 100 and coming to rest earns 100.'}
+ {key:'lander',id:'LunarLander-v2',goal:'Touch down gently between the flags with both legs.',fps:50,cap:1000,labels:['Horizontal','Vertical','Velocity x','Velocity y','Angle','Angular velocity','Leg 1 contact','Leg 2 contact'],ranges:[1,1.5,1,1,3,3,1,1],actions:['NOOP','LEFT','MAIN','RIGHT'],controls:[['A','Left',1],['W','Main',2],['D','Right',3],['S','Coast',0]],rule:'Only one engine fires per step. A and D fire the left and right side engines. Press S to coast. Fuel costs reward. A crash or exit costs 100 and coming to rest earns 100.'}
 ].map(g=>({...g,name:g.id.split('-')[0],suite:'classic',engine:g.key==='lander'?lander:classic[g.key]}));
 const mini=['asterix','breakout','freeway','seaquest','space_invaders'];
 const proc=['BigFish','BossFight','CaveFlyer','Chaser','Climber','CoinRun','Dodgeball','FruitBot','Heist','Jumper','Leaper','Maze','Miner','Ninja','Plunder','StarPilot'];
@@ -48,6 +49,8 @@ function installed(g){return !!api?.games.some(i=>g.suite===i.suite&&nativeID(g)
 const replayOnly=g=>!g.engine&&!installed(g);
 function nav(){
  const list=$('games'),query=$('filter').value.toLowerCase().trim();list.replaceChildren();
+ const total=Object.values(library).reduce((n,games)=>n+games.length,0);
+ $('filter').placeholder='Search '+total+' games';
  for(const [suite,title] of Object.entries(names)){
   const matches=library[suite].filter(g=>(g.name+' '+g.id+' '+title).toLowerCase().includes(query));if(!matches.length)continue;
   const b=document.createElement('button'),open=!!query||openGroups.has(suite);

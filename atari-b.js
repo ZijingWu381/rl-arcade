@@ -74,7 +74,7 @@ Object.assign(aleControls, {
   Kangaroo: {
     LEFT:'Hop left', RIGHT:'Hop right', UP:'Jump / climb', DOWN:'Duck', FIRE:'Punch',
     UPLEFT:'Leap left', UPRIGHT:'Leap right',
-    hint:'Jump diagonally to leap across a gap. Hold the diagonal for a higher leap.',
+    hint:'Jump diagonally to leap across a gap. Repeat the diagonal for a higher leap.',
     sources:['https://www.atariage.com/manual_html_page.php?SoftwareLabelID=923']
   },
   KeystoneKapers: {

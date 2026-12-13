@@ -70,7 +70,7 @@ The first launch downloads several hundred MB of dependencies. Keep the terminal
 
 The [Python bridge](BRIDGE.md) lists games available in your installation. It listens on your computer only. Recordings stay in the browser tab until you export them.
 
-**Try one transition.** Select MinAtar Breakout, enable **Step mode** and press **D**. The requested action should be 3 (right). Compare it with the applied action to see whether the environment repeated the previous move. Open **Replay** to inspect the transition.
+**Try one transition.** Select MinAtar Breakout and press **D** once in **Step mode** (the default). The requested action should be 3 (right). Compare it with the applied action to see whether the environment repeated the previous move. Open **Replay** to inspect the transition.
 
 ### Try it without Python
 
@@ -84,30 +84,37 @@ Have a game to suggest, a control that feels wrong or a trajectory that fails to
 
 ## Playing
 
-The keyboard indicator beside the speed control shows the last game key the page received, including the difference between **D** and **→**. Selecting a game, clicking Play or turning on Step mode focuses the game controls. Click the scene or the keyboard indicator to restore focus. In Search, letters filter the list. Press Escape to return to the game.
+Choose how the environment advances using the toggle below the game.
+
+- **Step mode** (default) waits for each decision. Press a game key or click an action to take one step. Holding a key does not repeat it. In CartPole, try **A**, take a moment to inspect the new state, then press **D**. The counter should read 2.
+- **Real-time RL** keeps stepping while you decide. Select a speed, then press **Play** or a game key. Hold a key to repeat an action. CartPole starts at 0.25× and keeps the last push. Other games use a neutral action when available. Speed changes only the pacing.
+
+Switching modes pauses the clock and keeps your current episode. The choice carries over between games in the same tab. Reloading restores Step mode. Replays have their own playback speed.
+
+The keyboard indicator shows the last game key the page received, including the difference between **D** and **→**. Click the scene or the keyboard indicator to restore focus. In Search, letters filter the list. Press Escape to return to the game.
 
 | Key | Effect |
 |---|---|
 | WASD or arrows | Move, apply torque or operate a thruster |
-| Space | Jump in Procgen platformers, fire or serve where supported, or fire the LunarLander main engine. Play or pause in the other control tasks. |
+| Space | Jump in Procgen platformers, fire or serve where supported, or fire the LunarLander main engine. Same as Enter in the other control tasks. |
 | J, K, L, Q | In Ninja, throw ahead, high, up or low. J also fires backwards in StarPilot. |
 | X | Neutral action where supported in the pixel suites |
-| Enter or P | Play or pause |
+| Enter or P | Next step in Step mode. Play or pause in Real-time RL and replays. |
 | Esc, R, F | Pause, restart, fullscreen |
-| Period | Advance one step |
+| Period | Switch to Step mode and advance one step, or advance one replay frame |
 | 0–9, Shift + 0–9 | Select an action directly by its integer ID, including diagonal or combined commands |
 | Left or right arrow during replay | Move by one transition |
 | Slash, question mark | Search games, show controls and action IDs |
 
-**Step mode** advances once per press. In continuous play, release movement keys to coast where possible. CartPole has two pushes and keeps the last one selected. It starts at quarter speed for human reaction time. Speed only changes pacing. Switch **Agent view** on to see the observation vector in place of the drawing. The mini plots show up to 120 recent observations with independent vertical scales.
+**Next step** uses the held action. With no key held, it repeats the last push in CartPole (initially right) or sends a neutral action where available. Games without a neutral action require an explicit choice. Switch **Agent view** on to see the observation vector in place of the drawing. The mini plots show up to 120 recent observations with independent vertical scales.
 
-The toolbar shows the controls that matter in the current game. Open **Actions** for all IDs, their backend names, effects and key combinations, plus links to the sources. **None** means there is no separate effect assigned to that input. You can still send its ID. The note below the scene identifies the installed package, target pacing and sticky action setting. Replays use the recorded observations and never resample actions.
+The toolbar shows the controls that matter in the current game. Open **Actions** for all IDs, their backend names, effects and key combinations, plus links to the sources. **None** means there is no separate effect assigned to that input. You can still send its ID. The note below the scene identifies the installed package, sticky action setting and, in Real-time RL, target pacing. Replays use the recorded observations and never resample actions.
 
 - **Procgen** uses [EnvPool's adaptation of OpenAI Procgen 0.10.7](https://envpool.readthedocs.io/en/latest/env/procgen.html) in the packaged launcher. D sends ID 7. In CoinRun, Climber, Jumper and Ninja, D plus Space or W sends ID 8. The camera may follow the player. In CaveFlyer, D turns and W applies thrust. The letters in [Procgen's names for actions 9–14](https://github.com/openai/procgen/blob/0.10.7/procgen/env.py#L142-L159) are independent of WASD in this app.
-- **Atari** uses the [Arcade Learning Environment](https://ale.farama.org/environments/) through ale-py. W and S move the right paddle up and down in Pong. Breakout needs a serve after each life. VideoCheckers accepts diagonal pairs or Q/E/Z/C. Backgammon and VideoCheckers start in Step mode because their action sets lack a neutral command. Labels describe the default game mode. Where an effect depends on a screen or controller, as in Solaris, Blackjack and Casino, the labels describe the joystick input.
-- **MinAtar** Breakout uses A for [paddle left and D for paddle right](https://github.com/kenjyoung/MinAtar/blob/master/minatar/environments/breakout.py#L25-L40). The ball starts automatically. At 0.1×, a step occurs once per second. The toolbar shows pending inputs. **Requested** and **Applied** show which action the app sent and which one the game used. The six IDs remain available in every game.
+- **Atari** uses the [Arcade Learning Environment](https://ale.farama.org/environments/) through ale-py. W and S move the right paddle up and down in Pong. Breakout needs a serve after each life. VideoCheckers accepts diagonal pairs or Q/E/Z/C. Backgammon and VideoCheckers always start in Step mode because they have no neutral command. Labels describe the default game mode. Where an effect depends on a screen or controller, as in Solaris, Blackjack and Casino, the labels describe the joystick input.
+- **MinAtar** Breakout uses A for [paddle left and D for paddle right](https://github.com/kenjyoung/MinAtar/blob/master/minatar/environments/breakout.py#L25-L40). The ball starts automatically. In Real-time RL at 0.1×, a step occurs once per second. The toolbar shows pending inputs. **Requested** and **Applied** show which action the app sent and which one the game used. The six IDs remain available in every game.
 
-The browser sends one action per transition. Separate taps between ticks are queued in order. Hold a key to repeat it, or pause to clear the queue. Games with combined movement and fire receive that action when both keys are held. Otherwise, tapping fire during movement sends one special command, then movement resumes. Step mode preserves rapid presses in order while the server replies. The number keys can always request the exact combined ID in one step.
+The browser sends one action per transition. Quick taps are queued in order while the server replies. Pause to clear the queue. In **Step mode**, use a number key to send a combined action in one step. Pressing two action keys separately can send two steps. In **Real-time RL**, hold both keys to move and fire together where supported. Otherwise, tapping fire during movement sends one special command, then movement resumes.
 
 MinAtar has a [10% chance per step](https://github.com/kenjyoung/MinAtar/blob/master/minatar/environment.py#L23-L46) of reusing the previous applied action. ALE v5 uses [25% per emulator frame](https://github.com/Farama-Foundation/Arcade-Learning-Environment/blob/v0.12.1/src/ale/environment/stella_environment.cpp#L149-L166) with four frames per step. The connected engines apply these probabilities internally. The four base Gymnasium tasks and Procgen run with sticky actions off.
 

@@ -18,7 +18,7 @@ If you already have the packages installed, you can use that Python runtime dire
 python3 bridge.py --port 8767
 ```
 
-Open [RL Arcade](http://127.0.0.1:8767/) or [MinAtar Breakout at 0.1×](http://127.0.0.1:8767/#minatar/breakout?speed=0.1) from that server. A directly opened HTML file has a different origin and cannot control the bridge. Use `--port 0 --open` for an available port. Press Ctrl+C to stop. Download any wanted replays before refreshing or closing a tab. Restart the launcher after updating the app, changing Python code or installing an environment.
+Open [RL Arcade](http://127.0.0.1:8767/) or [MinAtar Breakout with real-time speed preset to 0.1×](http://127.0.0.1:8767/#minatar/breakout?speed=0.1) from that server. A directly opened HTML file has a different origin and cannot control the bridge. Use `--port 0 --open` for an available port. Press Ctrl+C to stop. Download any wanted replays before refreshing or closing a tab. Restart the launcher after updating the app, changing Python code or installing an environment.
 
 The bridge is for local interactive play. It listens on IPv4 loopback only and has no account login. Keep it on your own machine. The browser handles recording, imports and exports.
 

@@ -70,7 +70,7 @@ Object.assign(aleControls,{
  Superman:{
   LEFT:'Move left',RIGHT:'Move right',UP:'Move up',DOWN:'Move down',FIRE:'X-ray view',NOOP:'Land',
   LEFTFIRE:'Look left',RIGHTFIRE:'Look right',UPFIRE:'Look up',DOWNFIRE:'Look down',
-  hint:'Release movement to land. Hold the button with a direction to look into an adjacent area.',
+  hint:'Press X to land. Hold the button with a direction to look into an adjacent area.',
   sources:['https://atariage.com/manual_html_page.php?SoftwareID=1380']
  },
  Surround:{

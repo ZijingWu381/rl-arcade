@@ -1,7 +1,7 @@
 // Frame zero is the reset observation. Frame t + 1 holds o[t + 1] and the
 // action, reward and flags of transition t. A replay never runs the simulator.
 const historyList=[];
-let live=null,episode=null,replaying=false,channel=-1,vector=false,stepMode=false,running=false,busy=false,session=null;
+let live=null,episode=null,replaying=false,channel=-1,vector=false,running=false,busy=false,session=null;
 const limit=124*1024*1024;
 const capText='The browser recording limit is 124 MiB per episode. Export this recording and restart.';
 const end=f=>f.terminated||f.truncated;
