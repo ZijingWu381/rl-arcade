@@ -22,24 +22,30 @@ The [demo](https://zijingwu381.github.io/rl-arcade/) runs four browser models. M
 
 ## Gameplay previews
 
+These screenshots show the [local app](#run-locally). Every game supports both [control modes](#playing). Switch below the game without restarting your episode.
+
 <table>
   <tr>
+    <td width="50%" align="center"><strong>Step mode</strong> (default)<br>One press advances one step.</td>
+    <td width="50%" align="center"><strong>Real-time RL</strong><br>Play continues while you decide.</td>
+  </tr>
+  <tr>
     <td width="50%" align="center" valign="bottom">
-      <a href="docs/screenshots/gymnasium-cartpole.png?raw=true"><img src="docs/screenshots/gymnasium-cartpole.png" width="100%" alt="A cart balancing a nearly upright pole, with the left and right push controls visible."></a><br>
+      <a href="docs/screenshots/gymnasium-cartpole.png?raw=true"><img src="docs/screenshots/gymnasium-cartpole.png" width="100%" alt="CartPole in Step mode at step 2, waiting for the next left or right push."></a><br>
       <strong>Gymnasium</strong> · CartPole
     </td>
     <td width="50%" align="center" valign="bottom">
-      <a href="docs/screenshots/minatar-breakout.png?raw=true"><img src="docs/screenshots/minatar-breakout.png" width="100%" alt="A paused 10 × 10 grid with blue bricks, an orange ball and a purple paddle."></a><br>
+      <a href="docs/screenshots/minatar-breakout.png?raw=true"><img src="docs/screenshots/minatar-breakout.png" width="100%" alt="MinAtar Breakout paused at step 3 in Real-time RL. The green ball and orange trail appear above the purple paddle."></a><br>
       <strong>MinAtar</strong> · Breakout
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="bottom">
-      <a href="docs/screenshots/procgen-bossfight.png?raw=true"><img src="docs/screenshots/procgen-bossfight.png" width="100%" alt="A ship facing a boss against a colorful star field, with movement and fire controls visible."></a><br>
+      <a href="docs/screenshots/procgen-bossfight.png?raw=true"><img src="docs/screenshots/procgen-bossfight.png" width="100%" alt="BossFight in Step mode at step 3, with the ship below the boss and the movement and fire controls visible."></a><br>
       <strong>Procgen</strong> · BossFight
     </td>
     <td width="50%" align="center" valign="bottom">
-      <a href="docs/screenshots/atari-breakout.png?raw=true"><img src="docs/screenshots/atari-breakout.png" width="100%" alt="The Atari playfield with six colored rows of bricks and a red paddle waiting to serve."></a><br>
+      <a href="docs/screenshots/atari-breakout.png?raw=true"><img src="docs/screenshots/atari-breakout.png" width="100%" alt="Atari Breakout paused at step 5 in Real-time RL, with the ball in play and the speed set to 1×."></a><br>
       <strong>Atari</strong> · Breakout
     </td>
   </tr>
@@ -89,7 +95,7 @@ Choose how the environment advances using the toggle below the game.
 - **Step mode** (default) waits for each decision. Press a game key or click an action to take one step. Holding a key does not repeat it. In CartPole, try **A**, take a moment to inspect the new state, then press **D**. The counter should read 2.
 - **Real-time RL** keeps stepping while you decide. Select a speed, then press **Play** or a game key. Hold a key to repeat an action. CartPole starts at 0.25× and keeps the last push. Other games use a neutral action when available. Speed changes only the pacing.
 
-Switching modes pauses the clock and keeps your current episode. The choice carries over between games in the same tab. Reloading restores Step mode. Replays have their own playback speed.
+Switching modes pauses the clock and keeps your current episode. Your choice carries over between games in the same tab, except that Atari games without a neutral action start in Step mode. Reloading restores Step mode. Replays have their own playback speed.
 
 The keyboard indicator shows the last game key the page received, including the difference between **D** and **→**. Click the scene or the keyboard indicator to restore focus. In Search, letters filter the list. Press Escape to return to the game.
 
@@ -155,7 +161,7 @@ With just initial_observation plus actions, CartPole, MountainCar and Acrobot ca
 
 To check keyboard focus, open Acrobot in Step mode. Press D, A and → in turn. The counter should advance once per key and the action IDs should be 2, 0 and 2. Search for “d” and verify that the counter stays put. After Escape, D should send 2 again. Switch to MinAtar Breakout and verify D and → both request 3, even when a sticky action changes the applied ID.
 
-Chrome on Apple silicon opened all 4 Gymnasium, 5 MinAtar, 16 Procgen and 104 registered single-player ALE v5 entries. Each reset showed its expected stickiness and one row per action in the Actions dialog. In MinAtar Breakout at 0.1×, a D tap followed by an A tap before the next tick sent IDs 3 then 1. Holding D for four steps moved the paddle from column 4 to 8 in that check. All four connected Gymnasium games retained their agent vectors and native frames after export and reimport. These interface checks cover representative inputs. Full playthroughs, numerical parity, every Atari game mode and Windows remain unverified.
+Chrome on Apple silicon opened all 4 Gymnasium, 5 MinAtar, 16 Procgen and 104 registered single-player ALE v5 entries. Each reset showed its expected stickiness and one row per action in the Actions dialog. During real-time play in MinAtar Breakout at 0.1×, a D tap followed by an A tap before the next tick sent IDs 3 then 1. Holding D for four steps moved the paddle from column 4 to 8 in that check. All four connected Gymnasium games retained their agent vectors and native frames after export and reimport. These interface checks cover representative inputs. Full playthroughs, numerical parity, every Atari game mode and Windows remain unverified.
 
 ## License
 
