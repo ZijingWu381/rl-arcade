@@ -22,34 +22,37 @@ The [demo](https://zijingwu381.github.io/rl-arcade/) runs four browser models. M
 
 ## Gameplay previews
 
-These screenshots show the [local app](#run-locally). Every game supports both [control modes](#playing). Switch below the game without restarting your episode.
+One game from each benchmark, captured in the [local app](#run-locally).
 
 <table>
   <tr>
-    <td width="50%" align="center"><strong>Step mode</strong> (default)<br>One press advances one step.</td>
-    <td width="50%" align="center"><strong>Real-time RL</strong><br>Play continues while you decide.</td>
-  </tr>
-  <tr>
     <td width="50%" align="center" valign="bottom">
-      <a href="docs/screenshots/gymnasium-cartpole.png?raw=true"><img src="docs/screenshots/gymnasium-cartpole.png" width="100%" alt="CartPole in Step mode at step 2, waiting for the next left or right push."></a><br>
+      <a href="docs/screenshots/gymnasium-cartpole.png?raw=true"><img src="docs/screenshots/gymnasium-cartpole.png" width="100%" alt="CartPole after two pushes, with the pole nearly upright."></a><br>
       <strong>Gymnasium</strong> · CartPole
     </td>
     <td width="50%" align="center" valign="bottom">
-      <a href="docs/screenshots/minatar-breakout.png?raw=true"><img src="docs/screenshots/minatar-breakout.png" width="100%" alt="MinAtar Breakout paused at step 3 in Real-time RL. The green ball and orange trail appear above the purple paddle."></a><br>
+      <a href="docs/screenshots/minatar-breakout.png?raw=true"><img src="docs/screenshots/minatar-breakout.png" width="100%" alt="MinAtar Breakout on a 10 × 10 grid, with a green ball and orange trail above the purple paddle."></a><br>
       <strong>MinAtar</strong> · Breakout
     </td>
   </tr>
   <tr>
     <td width="50%" align="center" valign="bottom">
-      <a href="docs/screenshots/procgen-bossfight.png?raw=true"><img src="docs/screenshots/procgen-bossfight.png" width="100%" alt="BossFight in Step mode at step 3, with the ship below the boss and the movement and fire controls visible."></a><br>
+      <a href="docs/screenshots/procgen-bossfight.png?raw=true"><img src="docs/screenshots/procgen-bossfight.png" width="100%" alt="BossFight with the player’s ship below the boss against a star field."></a><br>
       <strong>Procgen</strong> · BossFight
     </td>
     <td width="50%" align="center" valign="bottom">
-      <a href="docs/screenshots/atari-breakout.png?raw=true"><img src="docs/screenshots/atari-breakout.png" width="100%" alt="Atari Breakout paused at step 5 in Real-time RL, with the ball in play and the speed set to 1×."></a><br>
+      <a href="docs/screenshots/atari-breakout.png?raw=true"><img src="docs/screenshots/atari-breakout.png" width="100%" alt="Atari Breakout with the ball between six rows of bricks and the red paddle."></a><br>
       <strong>Atari</strong> · Breakout
     </td>
   </tr>
 </table>
+
+## Control modes
+
+Use the toggle below any game to switch modes without restarting the episode.
+
+- **Step mode** (default) waits for your next action. One press advances one step.
+- **Real-time RL** keeps the game moving while you decide. Choose a speed and press **Play**.
 
 ## Run locally
 
@@ -90,12 +93,11 @@ Have a game to suggest, a control that feels wrong or a trajectory that fails to
 
 ## Playing
 
-Choose how the environment advances using the toggle below the game.
+Try both [control modes](#control-modes) in CartPole. In **Step mode**, hold **A** and watch the counter stay at 1. Release it and press **D** to reach step 2. You can also click the on-screen actions.
 
-- **Step mode** (default) waits for each decision. Press a game key or click an action to take one step. Holding a key does not repeat it. In CartPole, try **A**, take a moment to inspect the new state, then press **D**. The counter should read 2.
-- **Real-time RL** keeps stepping while you decide. Select a speed, then press **Play** or a game key. Hold a key to repeat an action. CartPole starts at 0.25× and keeps the last push. Other games use a neutral action when available. Speed changes only the pacing.
+Switch to **Real-time RL** and press a game key to start. Hold a key to repeat an action. CartPole starts at 0.25× and keeps the last push when you release the key. Other games use a neutral action when available. Speed changes only the pacing.
 
-Switching modes pauses the clock and keeps your current episode. Your choice carries over between games in the same tab, except that Atari games without a neutral action start in Step mode. Reloading restores Step mode. Replays have their own playback speed.
+Switching modes pauses the clock. Your choice carries over between games in the same tab, except that Atari games without a neutral action start in Step mode. Reloading restores Step mode. Replays have their own playback speed.
 
 The keyboard indicator shows the last game key the page received, including the difference between **D** and **→**. Click the scene or the keyboard indicator to restore focus. In Search, letters filter the list. Press Escape to return to the game.
 
